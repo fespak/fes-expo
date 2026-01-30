@@ -26,6 +26,11 @@ export const metadata = {
     "2026",
   ],
   authors: [{ name: "FES Consultants" }],
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   openGraph: {
     title: "FES Study Abroad Expo 2026",
     description:
