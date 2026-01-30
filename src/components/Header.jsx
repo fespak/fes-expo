@@ -56,7 +56,7 @@ export default function Header() {
                 {link.name}
               </a>
             ))}
-            <Button variant="primary" size="sm" href="#register">
+            <Button variant="primary" size="sm" href="/register/study-abroad-expo">
               Register Now
             </Button>
           </nav>
@@ -89,7 +89,7 @@ export default function Header() {
                   {link.name}
                 </a>
               ))}
-              <Button variant="primary" size="sm" href="#register">
+              <Button variant="primary" size="sm" href="/register/study-abroad-expo">
                 Register Now
               </Button>
             </div>

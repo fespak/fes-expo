@@ -49,18 +49,16 @@ export default function Footer() {
             </p>
             {/* Social Links */}
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
+              <a href="https://www.facebook.com/fespak1/" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
                 <FaFacebookF />
               </a>
-              <a href="#" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
+              <a href="https://www.linkedin.com/company/fesconsultants/posts/?feedView=all" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
                 <FaLinkedinIn />
               </a>
-              <a href="#" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
+              <a href="https://www.instagram.com/fesconsultants" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
                 <FaInstagram />
               </a>
-              <a href="#" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#9bc65d] transition-colors">
-                <FaYoutube />
-              </a>
+
             </div>
           </div>
 
@@ -99,15 +97,15 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <FaEnvelope className="text-[#9bc65d] mt-1" />
-                <span className="text-gray-400">info@fesconsultants.com</span>
+                <span className="text-gray-400">info@fespak.com</span>
               </li>
               <li className="flex items-start gap-3">
                 <FaPhone className="text-[#9bc65d] mt-1" />
-                <span className="text-gray-400">+92 XXX XXXXXXX</span>
+                <span className="text-gray-400">+92 341 8454888</span>
               </li>
               <li className="flex items-start gap-3">
                 <FaGlobe className="text-[#9bc65d] mt-1" />
-                <span className="text-gray-400">www.fesconsultants.com</span>
+                <span className="text-gray-400">www.fespak.com</span>
               </li>
             </ul>
           </div>

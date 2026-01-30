@@ -40,7 +40,7 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10 animate-slide-up" style={{ animationDelay: "0.4s" }}>
-              <Button variant="primary" size="lg" href="#register">
+              <Button variant="primary" size="lg" href="/register/study-abroad-expo">
                 Register Now
               </Button>
               <Button variant="outline" size="lg" href="#schedule">

@@ -93,11 +93,6 @@ export const whyAttendReasons = [
   },
   {
     id: 12,
-    iconName: "FaRocket",
-    text: "Ideal for students at any stage—researching options or ready to apply",
-  },
-  {
-    id: 13,
     iconName: "FaCheckCircle",
     text: "Designed to help students make informed, future-focused study abroad decisions",
   },
