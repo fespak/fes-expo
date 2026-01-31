@@ -5,13 +5,18 @@ import Flag from "react-world-flags";
 // Country data with codes for flags
 const countries = [
   { name: "UK", code: "GB" },
-  { name: "USA", code: "US" },
   { name: "Australia", code: "AU" },
+  { name: "United States", code: "US" },
   { name: "Canada", code: "CA" },
-  { name: "Malaysia", code: "MY" },
+  { name: "Ireland", code: "IE" },
+  { name: "Netherlands", code: "NL" },
+  { name: "Germany", code: "DE" },
   { name: "Türkiye", code: "TR" },
-  { name: "Europe", code: "EU" },
   { name: "UAE", code: "AE" },
+  { name: "Hungary", code: "HU" },
+  { name: "Indonesia", code: "ID" },
+  { name: "Malaysia", code: "MY" },
+  { name: "France", code: "FR" },
 ];
 
 export default function About() {

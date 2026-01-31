@@ -10,7 +10,7 @@ export function OrganizationSchema() {
     url: "https://fesexpo.com",
     logo: "https://fesexpo.com/images/logo.png",
     description:
-      "Pakistan's leading education consultancy providing study abroad guidance to UK, USA, Australia, Canada, Europe, Turkey, UAE, and Malaysia.",
+      "Pakistan's leading education consultancy providing study abroad guidance to UK, Australia, USA, Canada, Ireland, Netherlands, Germany, Türkiye, UAE, Hungary, Indonesia, Malaysia, and France.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
@@ -101,7 +101,7 @@ export function WebsiteSchema() {
     alternateName: "FES Expo",
     url: "https://fesexpo.com",
     description:
-      "Pakistan's premier study abroad education expo featuring 250+ universities from UK, USA, Australia, Canada, Europe and more.",
+      "Pakistan's premier study abroad education expo featuring 250+ universities from UK, Australia, USA, Canada, Ireland, Netherlands, Germany, Türkiye, UAE, Hungary, Indonesia, Malaysia, France and more.",
     publisher: {
       "@type": "Organization",
       name: "FES Consultants",
@@ -151,7 +151,7 @@ export function FAQSchema() {
         name: "What is FES Study Abroad Expo 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "FES Study Abroad Expo 2026 is Pakistan's premier international education expo where students can meet representatives from 250+ universities across UK, USA, Australia, Canada, Europe, Turkey, UAE, and Malaysia. The expo features free IELTS masterclasses, scholarship guidance, and personalized counselling.",
+          text: "FES Study Abroad Expo 2026 is Pakistan's premier international education expo where students can meet representatives from 250+ universities across UK, Australia, USA, Canada, Ireland, Netherlands, Germany, Türkiye, UAE, Hungary, Indonesia, Malaysia, and France. The expo features free IELTS masterclasses, scholarship guidance, and personalized counselling.",
         },
       },
       {
@@ -175,7 +175,7 @@ export function FAQSchema() {
         name: "Which countries are represented at the expo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The expo features universities from UK, USA, Australia, Canada, Malaysia, Turkey, Europe (including Germany, France, and other EU countries), and UAE.",
+          text: "The expo features universities from UK, Australia, United States, Canada, Ireland, Netherlands, Germany, Türkiye, UAE, Hungary, Indonesia, Malaysia, and France.",
         },
       },
       {
