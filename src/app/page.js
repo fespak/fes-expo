@@ -6,10 +6,13 @@ import WhyAttend from "@/components/WhyAttend";
 import BonusTips from "@/components/BonusTips";
 import ClosingCTA from "@/components/ClosingCTA";
 import Footer from "@/components/Footer";
+import { EventSchema } from "@/components/JsonLd";
+import { expoSchedule } from "@/data/expoData";
 
 export default function Home() {
   return (
     <>
+      <EventSchema events={expoSchedule} />
       <Header />
       <main>
         <Hero />
@@ -23,3 +26,4 @@ export default function Home() {
     </>
   );
 }
+

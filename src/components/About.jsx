@@ -43,14 +43,14 @@ export default function About() {
               <div className="flex items-center gap-3 p-4 bg-[#9bc65d]/10 rounded-xl">
                 <FaGlobe className="text-2xl text-[#9bc65d]" />
                 <div>
-                  <p className="font-semibold text-[#1a1a2e]">8+ Countries</p>
+                  <p className="font-semibold text-[#1a1a2e]">13+ Countries</p>
                   <p className="text-sm text-gray-500">Study Destinations</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-4 bg-[#3f8dcd]/10 rounded-xl">
                 <FaUniversity className="text-2xl text-[#3f8dcd]" />
                 <div>
-                  <p className="font-semibold text-[#1a1a2e]">50+ Universities</p>
+                  <p className="font-semibold text-[#1a1a2e]">250+ Universities</p>
                   <p className="text-sm text-gray-500">Under One Roof</p>
                 </div>
               </div>
