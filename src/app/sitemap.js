@@ -11,14 +11,14 @@ export default function sitemap() {
             priority: 1,
         },
         {
-            url: `${baseUrl}/register`,
+            url: `${baseUrl}/register/study-abroad-expo`,
             lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
     ];
 
-    // City-specific registration pages
+    // City-specific registration pages (if needed in future)
     const cities = ["peshawar", "rawalpindi", "gujranwala", "lahore"];
     const cityPages = cities.map((city) => ({
         url: `${baseUrl}/register/${city}`,
