@@ -66,19 +66,18 @@ export default function Hero() {
           </div>
 
           {/* Hero Image */}
-          <div className="relative hidden lg:flex items-center justify-center">
-            <div className="relative w-full max-w-lg aspect-square">
+          <div className="relative flex items-center justify-center mt-12 lg:mt-0 animate-fade-in" style={{ animationDelay: "0.8s" }}>
+            <div className="relative w-full max-w-sm sm:max-w-lg aspect-square">
               {/* Hero Image */}
-              <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl">
+              <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
                 <img 
                   src="/images/hero2.jpg" 
                   alt="FES Study Abroad FEST 2026" 
                   className="w-full h-full object-cover"
                 />
                 {/* Overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3f8dcd]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a2e]/40 to-transparent" />
               </div>
-
             </div>
           </div>
         </div>
