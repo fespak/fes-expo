@@ -4,19 +4,21 @@ import Flag from "react-world-flags";
 
 // Country data with codes for flags
 const countries = [
-  { name: "UK", code: "GB" },
+  { name: "United Kingdom", code: "GB" },
   { name: "Australia", code: "AU" },
   { name: "United States", code: "US" },
   { name: "Canada", code: "CA" },
   { name: "Ireland", code: "IE" },
   { name: "Netherlands", code: "NL" },
   { name: "Germany", code: "DE" },
+  { name: "Malaysia", code: "MY" },
   { name: "Türkiye", code: "TR" },
   { name: "UAE", code: "AE" },
   { name: "Hungary", code: "HU" },
-  { name: "Indonesia", code: "ID" },
-  { name: "Malaysia", code: "MY" },
-  { name: "France", code: "FR" },
+  { name: "New Zealand", code: "NZ" },
+  { name: "Singapore", code: "SG" },
+  { name: "Sri Lanka", code: "LK" },
+  { name: "Vietnam", code: "VN" },
 ];
 
 export default function About() {
@@ -28,7 +30,7 @@ export default function About() {
           <div>
             <span className="inline-block bg-[#3f8dcd]/10 text-[#3f8dcd] font-semibold px-4 py-2 rounded-full text-sm mb-4">
               <FaGraduationCap className="inline mr-2" />
-              About the Expo
+              About the FEST
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mb-6">
               Your Gateway to<br />
@@ -48,7 +50,7 @@ export default function About() {
               <div className="flex items-center gap-3 p-4 bg-[#9bc65d]/10 rounded-xl">
                 <FaGlobe className="text-2xl text-[#9bc65d]" />
                 <div>
-                  <p className="font-semibold text-[#1a1a2e]">13+ Countries</p>
+                  <p className="font-semibold text-[#1a1a2e]">15 Countries</p>
                   <p className="text-sm text-gray-500">Study Destinations</p>
                 </div>
               </div>
@@ -87,7 +89,7 @@ export default function About() {
               <div className="relative text-center">
                 <FaGlobe className="text-6xl text-[#3f8dcd] mx-auto mb-6" />
                 <h3 className="text-2xl font-bold text-[#1a1a2e] mb-4">
-                  Premier Education Expo
+                  Premier Education FEST
                 </h3>
                 <p className="text-gray-600 mb-6">
                   Meet international university representatives, explore scholarship options, 

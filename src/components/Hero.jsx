@@ -23,7 +23,7 @@ export default function Hero() {
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
               <FaCircle className="w-2 h-2 text-[#9bc65d] animate-pulse" />
-              <span className="text-white text-sm font-medium">February 2026 • 4 Cities Across Pakistan</span>
+              <span className="text-white text-sm font-medium">May 2026 • 7 Cities Across Pakistan</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight animate-fade-in">
@@ -40,7 +40,7 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10 animate-slide-up" style={{ animationDelay: "0.4s" }}>
-              <Button variant="primary" size="lg" href="/register/study-abroad-expo">
+              <Button variant="primary" size="lg" href="/register/study-abroad-fest">
                 Register Now
               </Button>
               <Button variant="outline" size="lg" href="#schedule">
@@ -71,8 +71,8 @@ export default function Hero() {
               {/* Hero Image */}
               <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl">
                 <img 
-                  src="/images/hero.jpg" 
-                  alt="FES Study Abroad Expo 2026" 
+                  src="/images/hero2.jpg" 
+                  alt="FES Study Abroad FEST 2026" 
                   className="w-full h-full object-cover"
                 />
                 {/* Overlay for text readability */}

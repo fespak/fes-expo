@@ -16,10 +16,16 @@ export default function Footer() {
     "United States",
     "Australia",
     "Canada",
+    "Ireland",
+    "New Zealand",
+    "Germany",
     "Malaysia",
+    "Singapore",
     "Türkiye",
-    "Europe",
     "UAE",
+    "Hungary",
+    "Sri Lanka",
+    "Vietnam",
   ];
 
   return (
@@ -44,8 +50,8 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              FES Consultants proudly presents the Study Abroad Expo 2026, 
-              bringing world-class education opportunities to key cities across Pakistan.
+              FES Consultants proudly presents the Study Abroad FEST 2026, 
+              bringing world-class education opportunities to 7 key cities across Pakistan this May.
             </p>
             {/* Social Links */}
             <div className="flex gap-4">

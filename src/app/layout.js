@@ -11,25 +11,25 @@ const inter = Inter({
 export const metadata = {
   metadataBase: new URL("https://fesexpo.com"),
   title: {
-    default: "FES Expo 2026 | Pakistan's Premier Study Abroad Education Expo",
-    template: "%s | FES Study Abroad Expo",
+    default: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
+    template: "%s | FES Study Abroad FEST",
   },
   description:
-    "Join FES Study Abroad Expo 2026 - Pakistan's largest education fair. Meet 250+ university representatives from UK, USA, Australia, Canada, and more. Free IELTS masterclass, scholarships & visa guidance in Peshawar, Rawalpindi, Gujranwala & Lahore.",
+    "Join FES Study Abroad FEST 2026 - Pakistan's largest education fair. Meet university representatives from UK, USA, Australia, Canada, Germany, New Zealand, Ireland and more. Free IELTS masterclass, scholarships & visa guidance across 7 key cities this May.",
   keywords: [
     // Primary keywords
-    "FES Expo",
-    "fesexpo",
-    "FES Study Abroad Expo",
-    "study abroad expo Pakistan",
-    "education expo Pakistan",
+    "FES FEST",
+    "fesfest",
+    "FES Study Abroad FEST",
+    "study abroad fest Pakistan",
+    "education fest Pakistan",
     "education fair Pakistan 2026",
     // Location-based keywords
-    "study abroad expo Lahore",
-    "study abroad expo Peshawar",
-    "study abroad expo Rawalpindi",
-    "study abroad expo Gujranwala",
-    "education expo Lahore 2026",
+    "study abroad fest Lahore",
+    "study abroad fest Peshawar",
+    "study abroad fest Rawalpindi",
+    "study abroad fest Gujranwala",
+    "education fest Lahore 2026",
     "education fair Punjab",
     // Study abroad keywords
     "study abroad Pakistan",
@@ -41,6 +41,10 @@ export const metadata = {
     "study in Turkey from Pakistan",
     "study in UAE from Pakistan",
     "study in Malaysia from Pakistan",
+    "study in New Zealand from Pakistan",
+    "study in Ireland from Pakistan",
+    "study in Singapore from Pakistan",
+    "study in Germany from Pakistan",
     // Service keywords
     "IELTS masterclass Pakistan",
     "free IELTS training",
@@ -76,28 +80,28 @@ export const metadata = {
     apple: "/images/logo.png",
   },
   openGraph: {
-    title: "FES Expo 2026 | Pakistan's Premier Study Abroad Education Expo",
+    title: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
     description:
-      "Your gateway to global education success. Meet 250+ universities, attend free IELTS masterclass, and get expert counselling. February 2026 in Peshawar, Rawalpindi, Gujranwala & Lahore.",
+      "Your gateway to global education success. Meet top universities, attend free IELTS masterclass, and get expert counselling. May 2026 across 7 cities in Pakistan.",
     type: "website",
     locale: "en_PK",
     url: "https://fesexpo.com",
-    siteName: "FES Study Abroad Expo 2026",
+    siteName: "FES Study Abroad FEST 2026",
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/hero2.jpg",
         width: 1200,
         height: 630,
-        alt: "FES Study Abroad Expo 2026 - Pakistan Education Fair",
+        alt: "FES Study Abroad FEST 2026 - Pakistan Education Fair",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FES Expo 2026 | Pakistan's Premier Study Abroad Education Expo",
+    title: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
     description:
-      "Your gateway to global education success. Meet 250+ universities, attend free IELTS masterclass, and get expert counselling. February 2026 across 4 cities in Pakistan.",
-    images: ["/images/hero.jpg"],
+      "Your gateway to global education success. Meet top universities, attend free IELTS masterclass, and get expert counselling. May 2026 across 7 cities in Pakistan.",
+    images: ["/images/hero2.jpg"],
     creator: "@fesconsultants",
   },
   robots: {

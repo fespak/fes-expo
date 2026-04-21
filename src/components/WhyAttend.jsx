@@ -33,7 +33,7 @@ export default function WhyAttend() {
             Why Attend?
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Why Attend FES Study Abroad Expo 2026?
+            Why Attend FES Study Abroad FEST 2026?
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Discover everything you need to kickstart your international education journey

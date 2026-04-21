@@ -1,4 +1,4 @@
-// Robots.txt configuration for FES Study Abroad Expo
+// Robots.txt configuration for FES Study Abroad FEST
 export default function robots() {
     return {
         rules: [

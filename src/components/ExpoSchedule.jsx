@@ -10,13 +10,13 @@ export default function ExpoSchedule() {
         <div className="text-center mb-12">
           <span className="inline-block bg-[#9bc65d]/10 text-[#9bc65d] font-semibold px-4 py-2 rounded-full text-sm mb-4">
             <FaCalendarCheck className="inline mr-2" />
-            Expo Schedule
+            FEST Schedule
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a1a2e] mb-4">
-            4 Cities. One Mission.
+            7 Cities. One Mission.
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            The FES Study Abroad Expo 2026 is taking place in major cities across Pakistan. 
+            The FES Study Abroad FEST 2026 is taking place in major cities across Pakistan. 
             Find the venue nearest to you and mark your calendar!
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function ExpoSchedule() {
         {/* Additional Info */}
         <div className="mt-12 text-center">
           <p className="text-gray-500 text-sm">
-            All expos offer <strong className="text-[#9bc65d]">free entry</strong> and 
+            All events offer <strong className="text-[#9bc65d]">free entry</strong> and 
             <strong className="text-[#3f8dcd]"> free expert counselling</strong>
           </p>
         </div>
