@@ -1,3 +1,6 @@
+"use client";
+import { sendGAEvent } from '@next/third-parties/google';
+
 export default function Button({ 
   children, 
   variant = "primary", 
@@ -26,16 +29,28 @@ export default function Button({
 
   const classes = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
 
+  const handleClick = (e) => {
+    // If it's a registration button or link, track it
+    if (href?.includes('/register') || children?.toString().toLowerCase().includes('register')) {
+      sendGAEvent('event', 'register_button_click', { button_location: href || 'unknown' });
+    }
+    
+    // Call original onClick if provided
+    if (onClick) {
+      onClick(e);
+    }
+  };
+
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} className={classes} onClick={handleClick} {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <button onClick={onClick} className={classes} {...props}>
+    <button onClick={handleClick} className={classes} {...props}>
       {children}
     </button>
   );
