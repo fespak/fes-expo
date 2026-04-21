@@ -47,6 +47,10 @@ export const metadata = {
     "study in Germany from Pakistan",
     // Service keywords
     "IELTS masterclass Pakistan",
+    "IELTS preparation Pakistan",
+    "free IELTS masterclass 2026",
+    "British Council certified IELTS training",
+    "IELTS tips and strategies",
     "free IELTS training",
     "scholarship opportunities Pakistan",
     "university admission counselling",
@@ -66,9 +70,9 @@ export const metadata = {
     "postgraduate abroad Pakistan",
     "masters abroad Pakistan",
   ],
-  authors: [{ name: "FES Consultants", url: "https://fesconsultants.com" }],
-  creator: "FES Consultants",
-  publisher: "FES Consultants",
+  authors: [{ name: "FES Higher Education Consultants", url: "https://fesconsultants.com" }],
+  creator: "FES Higher Education Consultants",
+  publisher: "FES Higher Education Consultants",
   formatDetection: {
     email: false,
     address: false,

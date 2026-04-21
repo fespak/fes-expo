@@ -18,6 +18,7 @@ export default function Header() {
     { name: "Home", href: "#home" },
     { name: "Schedule", href: "#schedule" },
     { name: "Why Attend", href: "#why-attend" },
+    { name: "IELTS", href: "#ielts-masterclass" },
     { name: "Tips", href: "#tips" },
   ];
 
@@ -36,7 +37,7 @@ export default function Header() {
             <div className="w-30 h-20 flex items-center justify-center overflow-hidden">
               <img 
                 src="/images/logo.png" 
-                alt="FES Consultants" 
+                alt="FES Higher Education Consultants" 
                 className="w-full h-full object-contain"
               />
             </div>

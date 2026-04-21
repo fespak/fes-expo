@@ -6,6 +6,7 @@ export { default as About } from "./About";
 export { default as ExpoCard } from "./ExpoCard";
 export { default as ExpoSchedule } from "./ExpoSchedule";
 export { default as WhyAttend } from "./WhyAttend";
+export { default as IeltsMasterclass } from "./IeltsMasterclass";
 export { default as BonusTips } from "./BonusTips";
 export { default as ClosingCTA } from "./ClosingCTA";
 export { default as Footer } from "./Footer";

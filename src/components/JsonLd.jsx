@@ -5,7 +5,7 @@ export function OrganizationSchema() {
   const organizationData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "FES Consultants",
+    name: "FES Higher Education Consultants",
     alternateName: "FES Study Abroad FEST",
     url: "https://fesexpo.com",
     logo: "https://fesexpo.com/images/logo.png",
@@ -58,7 +58,7 @@ export function EventSchema({ events }) {
     },
     organizer: {
       "@type": "Organization",
-      name: "FES Consultants",
+      name: "FES Higher Education Consultants",
       url: "https://fesconsultants.com",
     },
     image: "https://fesexpo.com/images/hero2.jpg",
@@ -104,7 +104,7 @@ export function WebsiteSchema() {
       "Pakistan's premier study abroad education festival featuring universities from UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland, Singapore and more.",
     publisher: {
       "@type": "Organization",
-      name: "FES Consultants",
+      name: "FES Higher Education Consultants",
       logo: {
         "@type": "ImageObject",
         url: "https://fesexpo.com/images/logo.png",
@@ -180,10 +180,18 @@ export function FAQSchema() {
       },
       {
         "@type": "Question",
+        name: "What is the Free IELTS Masterclass?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The Free IELTS Masterclass is an intensive session held from 12:00 PM to 01:00 PM at all 7 cities during the FES Study Abroad FEST 2026. Conducted by British Council-certified instructors, it covers Listening, Reading, Writing, and Speaking strategies to help students achieve their target band scores.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "What should I bring to the FEST?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Bring your academic records, transcripts, and any questions you have about studying abroad. This will help maximize your one-on-one sessions with university representatives.",
+          text: "Bring your academic records, transcripts, and any questions you have about studying abroad or the IELTS masterclass. This will help maximize your one-on-one sessions with university representatives.",
         },
       },
     ],

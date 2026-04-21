@@ -127,7 +127,7 @@ export const bonusTips = [
     id: 1,
     iconName: "FaClipboardList",
     title: "Register Early",
-    description: "FEST spots fill up fast—secure your place in advance through the official registration link provided by FES.",
+    description: "FEST spots fill up fast—secure your place in advance through the official registration link provided by FES Higher Education Consultants.",
   },
   {
     id: 2,
@@ -164,7 +164,7 @@ export const studyDestinations = [
 export const heroContent = {
   title: "STUDY ABROAD FEST",
   subtitle: "POOL OF OPPORTUNITIES",
-  description: "Are you dreaming of studying overseas in 2026? FES Consultants proudly presents the Study Abroad FEST 2026 this May, bringing world-class education opportunities to 7 key cities across Pakistan.",
+  description: "Are you dreaming of studying overseas in 2026? FES Higher Education Consultants proudly presents the Study Abroad FEST 2026 this May, bringing world-class education opportunities to 7 key cities across Pakistan.",
   cta: "Register Now",
 };
 
@@ -179,5 +179,5 @@ export const aboutContent = {
 
 export const closingContent = {
   title: "Take the First Step",
-  description: "The FES Study Abroad FEST 2026 could be the turning point in your educational journey, helping you access world-class universities, expert advice, free IELTS support, and personalized academic planning, all in one place. Stay ahead with FES Consultants, and take the first step toward turning your international education dreams into reality this May!",
+  description: "The FES Study Abroad FEST 2026 could be the turning point in your educational journey, helping you access world-class universities, expert advice, free IELTS support, and personalized academic planning, all in one place. Stay ahead with FES Higher Education Consultants, and take the first step toward turning your international education dreams into reality this May!",
 };

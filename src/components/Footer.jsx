@@ -40,17 +40,17 @@ export default function Footer() {
               <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden bg-white">
                 <img 
                   src="/images/logo.png" 
-                  alt="FES Consultants" 
+                  alt="FES Higher Education Consultants" 
                   className="w-full h-full object-contain"
                 />
               </div>
               <div>
-                <p className="font-bold text-lg">FES Consultants</p>
+                <p className="font-bold text-lg">FES Higher Education Consultants</p>
                 <p className="text-gray-400 text-sm">Study Abroad Experts</p>
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              FES Consultants proudly presents the Study Abroad FEST 2026, 
+              FES Higher Education Consultants proudly presents the Study Abroad FEST 2026, 
               bringing world-class education opportunities to 7 key cities across Pakistan this May.
             </p>
             {/* Social Links */}
@@ -122,7 +122,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-            <p>© {currentYear} FES Consultants. All rights reserved.</p>
+            <p>© {currentYear} FES Higher Education Consultants. All rights reserved.</p>
             <div className="flex gap-6">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

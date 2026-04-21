@@ -23,7 +23,7 @@ export default function RegisterHeader() {
             <div className="logo-container">
               <img 
                 src="/images/logo.png" 
-                alt="FES Consultants" 
+                alt="FES Higher Education Consultants" 
                 className="logo-image"
               />
             </div>
