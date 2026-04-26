@@ -8,7 +8,7 @@ export default function robots() {
                 disallow: ["/api/", "/_next/", "/private/"],
             },
         ],
-        sitemap: "https://fesexpo.com/sitemap.xml",
-        host: "https://fesexpo.com",
+        sitemap: "https://www.fesexpo.com/sitemap.xml",
+        host: "https://www.fesexpo.com",
     };
 }

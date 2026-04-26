@@ -10,13 +10,13 @@ const inter = Inter({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://fesexpo.com"),
+  metadataBase: new URL("https://www.fesexpo.com"),
   title: {
-    default: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
+    default: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
     template: "%s | FES Study Abroad FEST",
   },
   description:
-    "Join FES Study Abroad FEST 2026 - Pakistan's largest education fair. Meet university representatives from UK, USA, Australia, Canada, Germany, New Zealand, Ireland and more. Free IELTS masterclass, scholarships & visa guidance across 7 key cities this May.",
+    "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
   keywords: [
     // Primary keywords
     "FES FEST",
@@ -85,12 +85,12 @@ export const metadata = {
     apple: "/images/logo.png",
   },
   openGraph: {
-    title: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
+    title: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
     description:
-      "Your gateway to global education success. Meet top universities, attend free IELTS masterclass, and get expert counselling. May 2026 across 7 cities in Pakistan.",
+      "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
     type: "website",
     locale: "en_PK",
-    url: "https://fesexpo.com",
+    url: "https://www.fesexpo.com",
     siteName: "FES Study Abroad FEST 2026",
     images: [
       {
@@ -103,9 +103,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FES Study Abroad FEST 2026 | Pakistan's Premier Education Festival",
+    title: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
     description:
-      "Your gateway to global education success. Meet top universities, attend free IELTS masterclass, and get expert counselling. May 2026 across 7 cities in Pakistan.",
+      "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
     images: ["/images/hero2.jpg"],
     creator: "@fesconsultants",
   },
@@ -121,7 +121,7 @@ export const metadata = {
     },
   },
   alternates: {
-    canonical: "https://fesexpo.com",
+    canonical: "https://www.fesexpo.com",
   },
   category: "Education",
 };

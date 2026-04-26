@@ -1,6 +1,6 @@
 // Dynamic sitemap generation for FES Study Abroad Expo
 export default function sitemap() {
-    const baseUrl = "https://fesexpo.com";
+    const baseUrl = "https://www.fesexpo.com";
 
     // Static pages
     const staticPages = [

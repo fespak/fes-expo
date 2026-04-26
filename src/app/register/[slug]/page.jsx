@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       title: `Register - FES ${title} 2026`,
       description: `Secure your spot at FES ${title}. Meet 250+ university representatives, attend free IELTS masterclass, and get personalized counselling.`,
       type: "website",
-      url: `https://fesexpo.com/register/${slug}`,
+      url: `https://www.fesexpo.com/register/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
       description: `Secure your spot at FES ${title}. Meet 250+ university representatives from UK, USA, Australia, Canada and more.`,
     },
     alternates: {
-      canonical: `https://fesexpo.com/register/${slug}`,
+      canonical: `https://www.fesexpo.com/register/${slug}`,
     },
   };
 }

@@ -7,8 +7,8 @@ export function OrganizationSchema() {
     "@type": "Organization",
     name: "FES Higher Education Consultants",
     alternateName: "FES Study Abroad FEST",
-    url: "https://fesexpo.com",
-    logo: "https://fesexpo.com/images/logo.png",
+    url: "https://www.fesexpo.com",
+    logo: "https://www.fesexpo.com/images/logo.png",
     description:
       "Pakistan's leading education consultancy providing study abroad guidance to UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland and Singapore.",
     address: {
@@ -61,13 +61,13 @@ export function EventSchema({ events }) {
       name: "FES Higher Education Consultants",
       url: "https://fesconsultants.com",
     },
-    image: "https://fesexpo.com/images/hero2.jpg",
+    image: "https://www.fesexpo.com/images/hero2.jpg",
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "PKR",
       availability: "https://schema.org/InStock",
-      url: `https://fesexpo.com/register/${event.city.toLowerCase()}`,
+      url: `https://www.fesexpo.com/register/${event.city.toLowerCase()}`,
     },
     performer: {
       "@type": "Organization",
@@ -99,7 +99,7 @@ export function WebsiteSchema() {
     "@type": "WebSite",
     name: "FES Study Abroad FEST 2026",
     alternateName: "FES FEST",
-    url: "https://fesexpo.com",
+    url: "https://www.fesexpo.com",
     description:
       "Pakistan's premier study abroad education festival featuring universities from UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland, Singapore and more.",
     publisher: {
@@ -107,7 +107,7 @@ export function WebsiteSchema() {
       name: "FES Higher Education Consultants",
       logo: {
         "@type": "ImageObject",
-        url: "https://fesexpo.com/images/logo.png",
+        url: "https://www.fesexpo.com/images/logo.png",
       },
     },
     inLanguage: "en-PK",
