@@ -11,7 +11,7 @@ export default function sitemap() {
             priority: 1,
         },
         {
-            url: `${baseUrl}/register/study-abroad-fest`,
+            url: `${baseUrl}/register/study-work-around-the-globe`,
             lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,

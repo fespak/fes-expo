@@ -60,7 +60,7 @@ export default function RegistrationForm({
           return (
             <div className="form-group">
               <label className="form-label">
-                Select Date {hasMultipleSessions && '*'}
+                Event Date {hasMultipleSessions && '*'}
               </label>
               <select
                 value={hasMultipleSessions ? selectedSessionIndex : 0}

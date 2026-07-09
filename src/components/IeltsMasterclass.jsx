@@ -62,7 +62,7 @@ export default function IeltsMasterclass() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="primary" size="xl" href="/register/study-abroad-fest">
+                <Button variant="primary" size="xl" href="/register/study-work-around-the-globe">
                   Register for Masterclass
                   <FaRocket className="ml-2" />
                 </Button>

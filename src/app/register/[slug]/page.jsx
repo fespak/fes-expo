@@ -4,9 +4,9 @@ import RegisterPageClient from "./RegisterPageClient";
 
 // Generate static params for SSG
 export async function generateStaticParams() {
-  // Pre-render the study-abroad-expo page
+  // Pre-render the study-work-around-the-globe page
   return [
-    { slug: "study-abroad-expo" },
+    { slug: "study-work-around-the-globe" },
   ];
 }
 

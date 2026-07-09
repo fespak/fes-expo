@@ -29,7 +29,7 @@ export default function ClosingCTA() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button variant="primary" size="xl" href="/register/study-abroad-fest">
+          <Button variant="primary" size="xl" href="/register/study-work-around-the-globe">
             Register Now — It&apos;s Free!
           </Button>
           <Button variant="outline" size="xl" href="#schedule">
