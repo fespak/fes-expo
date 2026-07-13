@@ -71,8 +71,8 @@ export default function Hero() {
               {/* Hero Image */}
               <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
                 <img 
-                  src="/images/hero2.jpg" 
-                  alt="FES Study Abroad FEST 2026" 
+                  src="/images/hero3.jpeg" 
+                  alt="FES Study & Work Around the Globe 2026" 
                   className="w-full h-full object-cover"
                 />
                 {/* Overlay for text readability */}

@@ -46,7 +46,7 @@ export default function ClosingCTA() {
             <FaCheck className="text-[#9bc65d]" /> Free Counselling
           </span>
           <span className="flex items-center gap-2">
-            <FaCheck className="text-[#9bc65d]" /> Free IELTS Masterclass
+            <FaCheck className="text-[#9bc65d]" /> 100% Processing Fee Waiver
           </span>
           <span className="flex items-center gap-2">
             <FaCheck className="text-[#9bc65d]" /> Scholarship Info

@@ -12,11 +12,11 @@ const inter = Inter({
 export const metadata = {
   metadataBase: new URL("https://www.fesexpo.com"),
   title: {
-    default: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
-    template: "%s | FES Study Abroad FEST",
+    default: "Study + Work Around the Globe 2026 | FES Education & Career Expo",
+    template: "%s | FES Study & Work Expo",
   },
   description:
-    "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
+    "Join Pakistan's premier FES Study & Work Around the Globe Expo this July. Meet top representatives from Malaysia, China, Türkiye, South Korea, Thailand & Dubai. Get 100% off processing fee & on-the-spot assessments across 6 cities.",
   keywords: [
     // Primary keywords
     "FES FEST",
@@ -47,12 +47,12 @@ export const metadata = {
     "study in Singapore from Pakistan",
     "study in Germany from Pakistan",
     // Service keywords
-    "IELTS masterclass Pakistan",
-    "IELTS preparation Pakistan",
-    "free IELTS masterclass 2026",
-    "British Council certified IELTS training",
-    "IELTS tips and strategies",
-    "free IELTS training",
+    "study and work abroad",
+    "work permit guidance",
+    "application fee waiver",
+    "study in Malaysia from Pakistan",
+    "study in South Korea from Pakistan",
+    "study in Dubai from Pakistan",
     "scholarship opportunities Pakistan",
     "university admission counselling",
     "visa guidance Pakistan",
@@ -85,28 +85,28 @@ export const metadata = {
     apple: "/images/logo.png",
   },
   openGraph: {
-    title: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
+    title: "Study + Work Around the Globe 2026 | FES Education & Career Expo",
     description:
-      "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
+      "Join Pakistan's premier FES Study & Work Around the Globe Expo this July. Meet top representatives from Malaysia, China, Türkiye, South Korea, Thailand & Dubai. Get 100% off processing fee & on-the-spot assessments across 6 cities.",
     type: "website",
     locale: "en_PK",
     url: "https://www.fesexpo.com",
-    siteName: "FES Study Abroad FEST 2026",
+    siteName: "FES Study & Work Around the Globe 2026",
     images: [
       {
-        url: "/images/hero2.jpg",
+        url: "/images/hero3.jpeg",
         width: 1200,
         height: 630,
-        alt: "FES Study Abroad FEST 2026 - Pakistan Education Fair",
+        alt: "FES Study & Work Around the Globe Expo 2026 - Pakistan Education Fair",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Study Abroad FEST 2026 | FES Education Festival Pakistan",
+    title: "Study + Work Around the Globe 2026 | FES Education & Career Expo",
     description:
-      "Join Pakistan's largest Study Abroad FEST 2026. Meet top universities from UK, USA, Australia & more. Free IELTS masterclass & scholarships across 7 cities this May.",
-    images: ["/images/hero2.jpg"],
+      "Join Pakistan's premier FES Study & Work Around the Globe Expo this July. Meet top representatives from Malaysia, China, Türkiye, South Korea, Thailand & Dubai. Get 100% off processing fee & on-the-spot assessments across 6 cities.",
+    images: ["/images/hero3.jpeg"],
     creator: "@fesconsultants",
   },
   robots: {

@@ -1,22 +1,27 @@
 import { aboutContent } from "@/data/expoData";
-import { FaGraduationCap, FaGlobe, FaUniversity, FaBook, FaComments } from "react-icons/fa";
+import { FaGraduationCap, FaGlobe, FaUniversity, FaComments, FaGift } from "react-icons/fa";
 import Flag from "react-world-flags";
 
-// Country data with codes for flags
+// Country data with codes for flags (18+ destinations)
 const countries = [
   { name: "United Kingdom", code: "GB" },
   { name: "Australia", code: "AU" },
   { name: "United States", code: "US" },
   { name: "Canada", code: "CA" },
+  { name: "Malaysia", code: "MY" },
+  { name: "China", code: "CN" },
+  { name: "Türkiye", code: "TR" },
+  { name: "South Korea", code: "KR" },
+  { name: "Thailand", code: "TH" },
+  { name: "UAE", code: "AE" },
+  { name: "Germany", code: "DE" },
   { name: "Ireland", code: "IE" },
   { name: "Netherlands", code: "NL" },
-  { name: "Germany", code: "DE" },
-  { name: "Malaysia", code: "MY" },
-  { name: "Türkiye", code: "TR" },
-  { name: "UAE", code: "AE" },
-  { name: "Hungary", code: "HU" },
   { name: "New Zealand", code: "NZ" },
   { name: "Singapore", code: "SG" },
+  { name: "Hungary", code: "HU" },
+  { name: "Sweden", code: "SE" },
+  { name: "France", code: "FR" },
   { name: "Sri Lanka", code: "LK" },
   { name: "Vietnam", code: "VN" },
 ];
@@ -30,7 +35,7 @@ export default function About() {
           <div>
             <span className="inline-block bg-[#3f8dcd]/10 text-[#3f8dcd] font-semibold px-4 py-2 rounded-full text-sm mb-4">
               <FaGraduationCap className="inline mr-2" />
-              About the FEST
+              About the Expo
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mb-6">
               Your Gateway to<br />
@@ -50,7 +55,7 @@ export default function About() {
               <div className="flex items-center gap-3 p-4 bg-[#9bc65d]/10 rounded-xl">
                 <FaGlobe className="text-2xl text-[#9bc65d]" />
                 <div>
-                  <p className="font-semibold text-[#1a1a2e]">15 Countries</p>
+                  <p className="font-semibold text-[#1a1a2e]">18+ Countries</p>
                   <p className="text-sm text-gray-500">Study Destinations</p>
                 </div>
               </div>
@@ -61,15 +66,15 @@ export default function About() {
                   <p className="text-sm text-gray-500">Under One Roof</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-4 bg-[#3f8dcd]/10 rounded-xl">
-                <FaBook className="text-2xl text-[#3f8dcd]" />
+              <div className="flex items-center gap-3 p-4 bg-[#9bc65d]/10 rounded-xl">
+                <FaGift className="text-2xl text-[#9bc65d]" />
                 <div>
-                  <p className="font-semibold text-[#1a1a2e]">Free IELTS</p>
-                  <p className="text-sm text-gray-500">Masterclass</p>
+                  <p className="font-semibold text-[#1a1a2e]">100% OFF</p>
+                  <p className="text-sm text-gray-500">Processing Fee</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-4 bg-[#9bc65d]/10 rounded-xl">
-                <FaComments className="text-2xl text-[#9bc65d]" />
+              <div className="flex items-center gap-3 p-4 bg-[#3f8dcd]/10 rounded-xl">
+                <FaComments className="text-2xl text-[#3f8dcd]" />
                 <div>
                   <p className="font-semibold text-[#1a1a2e]">1-on-1 Sessions</p>
                   <p className="text-sm text-gray-500">Expert Counselling</p>
@@ -89,7 +94,7 @@ export default function About() {
               <div className="relative text-center">
                 <FaGlobe className="text-6xl text-[#3f8dcd] mx-auto mb-6" />
                 <h3 className="text-2xl font-bold text-[#1a1a2e] mb-4">
-                  Premier Education FEST
+                  Premier Education Expo
                 </h3>
                 <p className="text-gray-600 mb-6">
                   Meet international university representatives, explore scholarship options, 

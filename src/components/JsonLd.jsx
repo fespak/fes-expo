@@ -6,11 +6,11 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "FES Higher Education Consultants",
-    alternateName: "FES Study Abroad FEST",
+    alternateName: "FES Study & Work Expo",
     url: "https://www.fesexpo.com",
     logo: "https://www.fesexpo.com/images/logo.png",
     description:
-      "Pakistan's leading education consultancy providing study abroad guidance to UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland and Singapore.",
+      "Pakistan's leading education consultancy providing study & work abroad guidance to Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
@@ -40,10 +40,10 @@ export function EventSchema({ events }) {
   const eventsData = events.map((event) => ({
     "@context": "https://schema.org",
     "@type": "EducationEvent",
-    name: `FES Study Abroad FEST 2026 - ${event.city}`,
-    description: `Join the FES Study Abroad FEST in ${event.city}. Meet university representatives, attend free IELTS masterclass, and get personalized counselling for studying in UK, USA, Australia, Canada and more.`,
-    startDate: `2026-05-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T11:00:00+05:00`,
-    endDate: `2026-05-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T17:00:00+05:00`,
+    name: `FES Study & Work Around the Globe 2026 - ${event.city}`,
+    description: `Join the FES Study & Work Around the Globe Expo in ${event.city}. Meet university representatives and get personalized counselling for study + work options in Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.`,
+    startDate: `2026-07-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T11:00:00+05:00`,
+    endDate: `2026-07-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T17:00:00+05:00`,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -61,7 +61,7 @@ export function EventSchema({ events }) {
       name: "FES Higher Education Consultants",
       url: "https://fesconsultants.com",
     },
-    image: "https://www.fesexpo.com/images/hero2.jpg",
+    image: "https://www.fesexpo.com/images/hero3.jpeg",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -76,7 +76,7 @@ export function EventSchema({ events }) {
     isAccessibleForFree: true,
     audience: {
       "@type": "Audience",
-      audienceType: "Students seeking international education opportunities",
+      audienceType: "Students seeking international education and career opportunities",
     },
   }));
 
@@ -97,11 +97,11 @@ export function WebsiteSchema() {
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "FES Study Abroad FEST 2026",
-    alternateName: "FES FEST",
+    name: "FES Study & Work Around the Globe 2026",
+    alternateName: "FES Study & Work Expo",
     url: "https://www.fesexpo.com",
     description:
-      "Pakistan's premier study abroad education festival featuring universities from UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland, Singapore and more.",
+      "Pakistan's premier study & work expo featuring opportunities in Malaysia, China, Türkiye, South Korea, Thailand, Dubai and more.",
     publisher: {
       "@type": "Organization",
       name: "FES Higher Education Consultants",
@@ -148,55 +148,54 @@ export function FAQSchema() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What is FES Study Abroad FEST 2026?",
+        name: "What is FES Study & Work Around the Globe Expo 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "FES Study Abroad FEST 2026 is Pakistan's premier international education festival where students can meet representatives from universities across UK, Australia, USA, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland and Singapore. The FEST features free IELTS masterclasses, scholarship guidance, and personalized counselling.",
+          text: "FES Study & Work Around the Globe Expo 2026 is Pakistan's premier international education and career event where students can meet representatives from universities across Malaysia, China, Türkiye, South Korea, Thailand, and Dubai. The Expo features 100% off processing fees and personalized counselling.",
         },
       },
       {
         "@type": "Question",
-        name: "Where will the FES FEST be held in 2026?",
+        name: "Where will the FES Expo be held in 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The FES Study Abroad FEST 2026 will be held in 7 cities across Pakistan: Lahore (May 12), Gujranwala (May 13), Rawalpindi (May 14), Wah Cantt (May 16), Peshawar (May 18), Abbottabad (May 19), and Attock (May 20).",
+          text: "The FES Study & Work Around the Globe Expo 2026 will be held in 6 cities across Pakistan: Peshawar (July 11), Abbottabad (July 13), Attock (July 14), Mardan (July 15), Rawalpindi (July 16), and Lahore (July 18).",
         },
       },
       {
         "@type": "Question",
-        name: "Is entry to FES FEST free?",
+        name: "Is entry to FES Expo free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, entry to the FES Study Abroad FEST is completely free. Students can register online to secure their spot and gain access to all sessions including the free IELTS masterclass.",
+          text: "Yes, entry to the FES Study & Work Around the Globe Expo is completely free. Students can register online to secure their spot and gain access to all sessions and assessments.",
         },
       },
       {
         "@type": "Question",
-        name: "Which countries are represented at the FEST?",
+        name: "Which countries are represented at the Expo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The FEST features universities from UK, Australia, United States, Canada, UAE, Türkiye, Malaysia, Germany, New Zealand, Ireland and Singapore.",
+          text: "The Expo features opportunities in Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.",
         },
       },
       {
         "@type": "Question",
-        name: "What is the Free IELTS Masterclass?",
+        name: "What is the 100% Processing Fee Waiver?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Free IELTS Masterclass is an intensive session held from 12:00 PM to 01:00 PM at all 7 cities during the FES Study Abroad FEST 2026. Conducted by British Council-certified instructors, it covers Listening, Reading, Writing, and Speaking strategies to help students achieve their target band scores.",
+          text: "The 100% Processing Fee Waiver is an exclusive promotion during the July 2026 Expo. Students who register and apply to partner universities during the event will pay zero application processing fees.",
         },
       },
       {
         "@type": "Question",
-        name: "What should I bring to the FEST?",
+        name: "What should I bring to the Expo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Bring your academic records, transcripts, and any questions you have about studying abroad or the IELTS masterclass. This will help maximize your one-on-one sessions with university representatives.",
+          text: "Bring your academic records, transcripts, and passport copies. This will help maximize your one-on-one sessions and enable direct spot assessments by university representatives.",
         },
       },
     ],
   };
-
 
   return (
     <script

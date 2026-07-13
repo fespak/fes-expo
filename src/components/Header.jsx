@@ -18,7 +18,7 @@ export default function Header() {
     { name: "Home", href: "#home" },
     { name: "Schedule", href: "#schedule" },
     { name: "Why Attend", href: "#why-attend" },
-    { name: "IELTS", href: "#ielts-masterclass" },
+    { name: "Offers", href: "#offers" },
     { name: "Tips", href: "#tips" },
   ];
 

@@ -20,13 +20,12 @@ export default function sitemap() {
 
     // City-specific registration pages
     const cities = [
-        "lahore", 
-        "gujranwala", 
-        "rawalpindi", 
-        "wah-cantt", 
         "peshawar", 
         "abbottabad", 
-        "attock"
+        "attock", 
+        "mardan", 
+        "rawalpindi", 
+        "lahore"
     ];
     const cityPages = cities.map((city) => ({
         url: `${baseUrl}/register/${city}`,
