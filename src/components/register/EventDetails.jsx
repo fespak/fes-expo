@@ -3,13 +3,15 @@
 import { FiCalendar, FiMapPin } from 'react-icons/fi';
 
 export default function EventDetails({ event, formatDate }) {
+  const imageSrc = event?.coverImage || "/fes-study-abroad-expo.jpg";
+
   return (
     <div>
-      {event.coverImage && (
+      {imageSrc && (
         <div className="event-image-container">
           <img
-            src={event.coverImage}
-            alt={event.name}
+            src={imageSrc}
+            alt={event?.name || "Event Image"}
             className="event-image"
           />
         </div>

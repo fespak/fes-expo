@@ -13,16 +13,19 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   
   // Convert slug to readable title
-  const title = slug
+  const rawTitle = slug
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
+  // Ensure year is not duplicated if already present in the slug
+  const titleWithYear = /\b20\d\d\b/.test(rawTitle) ? rawTitle : `${rawTitle} 2026`;
+
   return {
-    title: `Register for ${title}`,
-    description: `Register for FES ${title} 2026. Free entry to Pakistan's premier education expo featuring 250+ universities. Get expert counselling, 100% off processing fee, and scholarship guidance.`,
+    title: `Register for ${rawTitle}`,
+    description: `Register for FES ${titleWithYear}. Free entry to Pakistan's premier education expo featuring 250+ universities. Get expert counselling, 100% off processing fee, and scholarship guidance.`,
     keywords: [
-      `${title} registration`,
+      `${rawTitle} registration`,
       "FES Expo registration",
       "study abroad expo Pakistan registration",
       "education expo Pakistan 2026",
@@ -31,15 +34,24 @@ export async function generateMetadata({ params }) {
       "university fair Pakistan",
     ],
     openGraph: {
-      title: `Register - FES ${title} 2026`,
-      description: `Secure your spot at FES ${title}. Meet 250+ university representatives, get 100% off processing fee, and get personalized counselling.`,
+      title: `Register - FES ${titleWithYear}`,
+      description: `Secure your spot at FES ${titleWithYear}. Meet 250+ university representatives, get 100% off processing fee, and get personalized counselling.`,
       type: "website",
       url: `https://www.fesexpo.com/register/${slug}`,
+      images: [
+        {
+          url: "/fes-study-abroad-expo.jpg",
+          width: 1080,
+          height: 1080,
+          alt: `FES ${titleWithYear} - We Engineer Your Future`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `Register - FES ${title} 2026`,
-      description: `Secure your spot at FES ${title}. Meet 250+ university representatives from UK, USA, Australia, Canada and more.`,
+      title: `Register - FES ${titleWithYear}`,
+      description: `Secure your spot at FES ${titleWithYear}. Meet 250+ university representatives from UK, USA, Australia, Canada and more.`,
+      images: ["/fes-study-abroad-expo.jpg"],
     },
     alternates: {
       canonical: `https://www.fesexpo.com/register/${slug}`,
