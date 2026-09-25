@@ -13,12 +13,11 @@ import {
 } from '@/components/register';
 import './register.css';
 
-export default function RegisterPageClient({ slug: propSlug, initialEvent }) {
-  const params = useParams();
-  const slug = propSlug || params?.slug;
+export default function RegisterPageClient({ params }) {
+  const { slug } = useParams();
   const router = useRouter();
-  const [event, setEvent] = useState(initialEvent || null);
-  const [loading, setLoading] = useState(!initialEvent);
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({});
   const [selectedCity, setSelectedCity] = useState('');

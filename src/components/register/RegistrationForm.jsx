@@ -39,7 +39,7 @@ export default function RegistrationForm({
 
   return (
     <div className="card">
-      <h3 className="subtitle">Register for {event?.name || 'Event'}</h3>
+      <h3 className="subtitle">Register for Event</h3>
 
       {error && (
         <div className="error-box">
