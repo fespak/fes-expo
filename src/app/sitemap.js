@@ -11,6 +11,12 @@ export default function sitemap() {
             priority: 1,
         },
         {
+            url: `${baseUrl}/register/study-abroad-expo`,
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 0.95,
+        },
+        {
             url: `${baseUrl}/register/study-work-around-the-globe`,
             lastModified: new Date(),
             changeFrequency: "weekly",
@@ -18,14 +24,16 @@ export default function sitemap() {
         },
     ];
 
-    // City-specific registration pages
+    // City-specific registration pages (8 cities)
     const cities = [
-        "peshawar", 
-        "abbottabad", 
-        "attock", 
-        "mardan", 
-        "rawalpindi", 
-        "lahore"
+        "lahore",
+        "islamabad",
+        "rawalpindi",
+        "peshawar",
+        "attock",
+        "mardan",
+        "wah-cantt",
+        "abbottabad",
     ];
     const cityPages = cities.map((city) => ({
         url: `${baseUrl}/register/${city}`,

@@ -1,84 +1,61 @@
+"use client";
 import { whyAttendReasons } from "@/data/expoData";
 import { 
-  FaCompass, FaComments, FaGraduationCap, FaBriefcase, FaPassport,
-  FaGlobe, FaBook, FaHandshake, FaBuilding, FaUserTie, FaFileAlt,
-  FaRocket, FaCheckCircle 
+  FaCompass, FaGift, FaGraduationCap, FaHandshake, FaPassport,
+  FaClipboardCheck, FaCheckCircle
 } from "react-icons/fa";
 
-// Icon mapping
 const iconMap = {
   FaCompass: FaCompass,
-  FaComments: FaComments,
+  FaGift: FaGift,
   FaGraduationCap: FaGraduationCap,
-  FaBriefcase: FaBriefcase,
-  FaPassport: FaPassport,
-  FaGlobe: FaGlobe,
-  FaBook: FaBook,
   FaHandshake: FaHandshake,
-  FaBuilding: FaBuilding,
-  FaUserTie: FaUserTie,
-  FaFileAlt: FaFileAlt,
-  FaRocket: FaRocket,
-  FaCheckCircle: FaCheckCircle,
+  FaPassport: FaPassport,
+  FaClipboardCheck: FaClipboardCheck,
 };
 
 export default function WhyAttend() {
   return (
-    <section id="why-attend" className="section-padding bg-gradient-to-br from-[#1a1a2e] via-[#1a1a2e] to-[#2d3748]">
-      <div className="max-w-7xl mx-auto">
+    <section id="why-attend" className="section-padding bg-[#021a0e] text-white border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="inline-block bg-[#9bc65d]/20 text-[#9bc65d] font-semibold px-4 py-2 rounded-full text-sm mb-4">
-            <FaCheckCircle className="inline mr-2" />
-            Why Attend?
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="text-xs sm:text-sm font-bold tracking-wider text-[#9be600] uppercase block mb-3">
+            Why Attend
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Why Attend FES Study Abroad FEST 2026?
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight">
+            Key Advantages of the Expo
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Discover everything you need to kickstart your international education journey
+
+          <p className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Gain transparent admissions guidance, direct university connections, and maximum fee savings in one place.
           </p>
         </div>
 
         {/* Benefits Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {whyAttendReasons.map((reason, index) => {
-            const IconComponent = iconMap[reason.iconName];
+          {whyAttendReasons.map((reason) => {
+            const IconComponent = iconMap[reason.iconName] || FaCheckCircle;
             return (
               <div
                 key={reason.id}
-                className="group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="bg-[#032113] border border-white/10 hover:border-[#9be600]/50 rounded-2xl p-6 sm:p-7 hover-lift transition-all"
               >
-                {/* Icon */}
-                <div className="flex items-start gap-4">
-                  <div className="text-[#9bc65d] text-2xl flex-shrink-0">
-                    {IconComponent && <IconComponent />}
-                  </div>
-                  <p className="text-gray-300 text-base leading-relaxed group-hover:text-white transition-colors">
-                    {reason.text}
-                  </p>
+                <div className="w-12 h-12 rounded-xl bg-[#9be600]/15 flex items-center justify-center text-[#9be600] text-xl mb-5">
+                  <IconComponent />
                 </div>
-                
-                {/* Hover Accent */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#3f8dcd] to-[#9bc65d] opacity-0 group-hover:opacity-100 transition-opacity rounded-b-2xl" />
+
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {reason.title}
+                </h3>
+
+                <p className="text-white/70 text-sm leading-relaxed">
+                  {reason.text}
+                </p>
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-12">
-          <p className="text-gray-400 mb-4">
-            Ready to take the first step toward your international education dreams?
-          </p>
-          <a
-            href="#register"
-            className="inline-flex items-center gap-2 bg-[#9bc65d] text-white font-semibold px-8 py-4 rounded-full hover:bg-[#8ab54d] transition-colors shadow-lg shadow-[#9bc65d]/30"
-          >
-            Register for Free
-            <FaRocket className="ml-1" />
-          </a>
         </div>
       </div>
     </section>

@@ -13,14 +13,16 @@ import {
 } from '@/components/register';
 import './register.css';
 
-export default function RegisterPageClient({ params }) {
-  const { slug } = useParams();
+export default function RegisterPageClient({ slug: propSlug, initialEvent }) {
+  const params = useParams();
+  const slug = propSlug || params?.slug;
   const router = useRouter();
-  const [event, setEvent] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [event, setEvent] = useState(initialEvent || null);
+  const [loading, setLoading] = useState(!initialEvent);
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({});
   const [selectedCity, setSelectedCity] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
   const [selectedSessionIndex, setSelectedSessionIndex] = useState(-1);
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
   const [registrationId, setRegistrationId] = useState('');
@@ -41,13 +43,15 @@ export default function RegisterPageClient({ params }) {
         const data = await response.json();
         console.log('Event fetched successfully:', data);
         setEvent(data);
-      } else {
+      } else if (!event) {
         console.error('Event fetch failed:', response.status, response.statusText);
         setError('Event not found');
       }
-    } catch (error) {
-      console.error('Error fetching event:', error);
-      setError('Failed to load event');
+    } catch (err) {
+      console.error('Error fetching event:', err);
+      if (!event) {
+        setError('Failed to load event');
+      }
     } finally {
       setLoading(false);
     }
@@ -71,22 +75,44 @@ export default function RegisterPageClient({ params }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    const citySessions = event.cities?.filter(c => c.name === selectedCity) || [];
-    
-    if (!selectedCity || citySessions.length === 0) {
+    if (!selectedCity) {
       setError('Please select a city');
       return;
     }
+
+    const citySessions = event.cities?.filter(c => c.name === selectedCity) || [];
+    if (citySessions.length === 0) {
+      setError('Please select a valid city');
+      return;
+    }
     
-    let selectedSession;
-    if (citySessions.length === 1) {
-      selectedSession = citySessions[0];
-    } else {
-      if (selectedSessionIndex < 0) {
-        setError('Please select a date');
+    const activeSession = citySessions[0];
+    const isSpecificDates = activeSession?.multiDayType === 'specific' && activeSession?.specificDates?.length > 0;
+    const hasDateRange = !isSpecificDates && activeSession?.endDate && activeSession?.date;
+    const hasMultipleSessions = !isSpecificDates && !hasDateRange && citySessions.length > 1;
+    const isMultiDayCity = isSpecificDates || hasDateRange || hasMultipleSessions;
+
+    let finalCityDate = null;
+    if (isMultiDayCity) {
+      if (!selectedDate) {
+        setError('Please select an attendance date');
         return;
       }
-      selectedSession = citySessions[selectedSessionIndex];
+      finalCityDate = selectedDate;
+    } else {
+      finalCityDate = activeSession?.date ? new Date(activeSession.date).toISOString() : null;
+    }
+
+    let selectedSession = activeSession;
+    if (hasMultipleSessions && selectedDate) {
+      const match = citySessions.find(s => {
+        try {
+          return new Date(s.date).toISOString() === selectedDate;
+        } catch {
+          return false;
+        }
+      });
+      if (match) selectedSession = match;
     }
     
     if (!selectedSession) {
@@ -125,7 +151,7 @@ export default function RegisterPageClient({ params }) {
         body: JSON.stringify({
           eventSlug: slug,
           city: selectedSession.name,
-          cityDate: selectedSession.date,
+          cityDate: finalCityDate,
           formData: formData
         })
       });
@@ -186,6 +212,8 @@ export default function RegisterPageClient({ params }) {
             formData={formData}
             selectedCity={selectedCity}
             setSelectedCity={setSelectedCity}
+            selectedDate={selectedDate}
+            setSelectedDate={setSelectedDate}
             selectedSessionIndex={selectedSessionIndex}
             setSelectedSessionIndex={setSelectedSessionIndex}
             error={error}

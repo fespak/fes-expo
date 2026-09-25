@@ -1,40 +1,62 @@
-import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaBuilding } from "react-icons/fa";
+"use client";
+import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaArrowRight } from "react-icons/fa";
 
-export default function ExpoCard({ city, location, date, day, time }) {
+export default function ExpoCard({ city, location, date, datesList, time }) {
   return (
-    <div className="group relative bg-white rounded-2xl p-6 shadow-lg hover-lift border border-gray-100 overflow-hidden">
-      {/* Accent color bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#3f8dcd] to-[#9bc65d]" />
-      
-      {/* City Badge */}
-      <div className="inline-flex items-center gap-2 bg-[#3f8dcd]/10 rounded-full px-4 py-1.5 mb-4">
-        <FaMapMarkerAlt className="text-[#3f8dcd]" />
-        <span className="text-[#3f8dcd] font-bold text-lg">{city}</span>
-      </div>
+    <div className="bg-[#032113] rounded-2xl p-6 border border-white/10 hover:border-[#9be600]/60 transition-all duration-200 flex flex-col justify-between hover-lift">
+      <div>
+        {/* City Name */}
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+          <h3 className="text-white font-extrabold text-xl tracking-tight flex items-center gap-2">
+            <FaMapMarkerAlt className="text-[#9be600] text-sm shrink-0" />
+            {city}
+          </h3>
+        </div>
 
-      {/* Details */}
-      <div className="space-y-3">
-        <div className="flex items-start gap-3">
-          <FaCalendarAlt className="text-[#9bc65d] text-lg mt-1" />
-          <div>
-            <p className="font-semibold text-[#1a1a2e]">{date}</p>
-            <p className="text-gray-500 text-sm">{day}</p>
+        {/* Date Display */}
+        <div className="mb-4">
+          <div className="flex items-center gap-2 text-[#9be600] mb-2 font-bold text-base">
+            <FaCalendarAlt className="text-sm shrink-0" />
+            <span>{date}</span>
+          </div>
+          
+          {/* Discrete Dates List */}
+          {datesList && datesList.length > 0 && (
+            <div className="space-y-1 pl-6">
+              {datesList.map((dStr, idx) => (
+                <p key={idx} className="text-xs text-white/70 flex items-center gap-1.5">
+                  <span className="w-1 h-1 rounded-full bg-[#9be600]" />
+                  {dStr}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Timing & Venue */}
+        <div className="space-y-2 mb-6 text-sm">
+          <div className="flex items-center gap-2 text-white/80">
+            <FaClock className="text-white/40 text-xs shrink-0" />
+            <span className="text-xs font-medium">{time}</span>
+          </div>
+
+          <div className="flex items-start gap-2 text-white/70">
+            <FaMapMarkerAlt className="text-[#facc15] text-xs mt-1 shrink-0" />
+            <span className="text-xs leading-relaxed">{location}</span>
           </div>
         </div>
-
-        <div className="flex items-start gap-3">
-          <FaClock className="text-[#9bc65d] text-lg mt-1" />
-          <p className="font-medium text-[#1a1a2e]">{time}</p>
-        </div>
-
-        <div className="flex items-start gap-3">
-          <FaBuilding className="text-[#9bc65d] text-lg mt-1" />
-          <p className="text-gray-600 text-sm leading-relaxed">{location}</p>
-        </div>
       </div>
 
-      {/* Hover Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#3f8dcd]/5 to-[#9bc65d]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      {/* Button */}
+      <div>
+        <a
+          href="/register/study-abroad-expo-october-2026"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] font-bold text-xs uppercase tracking-wider transition-colors"
+        >
+          <span>Register Now</span>
+          <FaArrowRight className="text-xs" />
+        </a>
+      </div>
     </div>
   );
 }

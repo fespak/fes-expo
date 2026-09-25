@@ -1,12 +1,15 @@
 'use client';
 
 import { FiAlertCircle } from 'react-icons/fi';
+import { format, eachDayOfInterval } from 'date-fns';
 
 export default function RegistrationForm({
   event,
   formData,
   selectedCity,
   setSelectedCity,
+  selectedDate,
+  setSelectedDate,
   selectedSessionIndex,
   setSelectedSessionIndex,
   error,
@@ -15,9 +18,28 @@ export default function RegistrationForm({
   handleSubmit,
   formatDate,
 }) {
+  const formatSessionDate = (dateVal, pattern = 'EEEE, MMMM d, yyyy') => {
+    try {
+      const d = new Date(dateVal);
+      if (isNaN(d.getTime())) return 'Date TBD';
+      return format(d, pattern);
+    } catch {
+      return 'Date TBD';
+    }
+  };
+
+  const toIsoSafe = (dateVal) => {
+    try {
+      const d = new Date(dateVal);
+      return isNaN(d.getTime()) ? '' : d.toISOString();
+    } catch {
+      return '';
+    }
+  };
+
   return (
     <div className="card">
-      <h3 className="subtitle">Register for Event</h3>
+      <h3 className="subtitle">Register for {event?.name || 'Event'}</h3>
 
       {error && (
         <div className="error-box">
@@ -33,8 +55,10 @@ export default function RegistrationForm({
           <select
             value={selectedCity}
             onChange={(e) => {
-              setSelectedCity(e.target.value);
-              setSelectedSessionIndex(-1);
+              const newCity = e.target.value;
+              setSelectedCity(newCity);
+              if (setSelectedSessionIndex) setSelectedSessionIndex(-1);
+              if (setSelectedDate) setSelectedDate('');
             }}
             className="form-select"
             required
@@ -53,37 +77,86 @@ export default function RegistrationForm({
 
         {/* Date Selection */}
         {selectedCity && (() => {
+          const activeSession = event.cities?.find(c => c.name === selectedCity);
           const citySessions = event.cities?.filter(c => c.name === selectedCity) || [];
-          const hasMultipleSessions = citySessions.length > 1;
-          const singleSession = citySessions.length === 1 ? citySessions[0] : null;
+          const isSpecificDates = activeSession?.multiDayType === 'specific' && activeSession?.specificDates?.length > 0;
+          const hasDateRange = !isSpecificDates && activeSession?.endDate && activeSession?.date;
+          const hasMultipleSessions = !isSpecificDates && !hasDateRange && citySessions.length > 1;
+          const isMultiDayCity = isSpecificDates || hasDateRange || hasMultipleSessions;
+
+          const rangeDates = hasDateRange
+            ? eachDayOfInterval({
+                start: new Date(activeSession.date),
+                end: new Date(activeSession.endDate),
+              })
+            : [];
 
           return (
             <div className="form-group">
               <label className="form-label">
-                Event Date {hasMultipleSessions && '*'}
+                {isMultiDayCity ? 'Select Attendance Date *' : 'Event Date'}
               </label>
-              <select
-                value={hasMultipleSessions ? selectedSessionIndex : 0}
-                onChange={(e) => setSelectedSessionIndex(parseInt(e.target.value))}
-                className={`form-select ${!hasMultipleSessions ? 'form-select-disabled' : ''}`}
-                disabled={!hasMultipleSessions}
-                required={hasMultipleSessions}
-              >
-                {hasMultipleSessions ? (
-                  <>
-                    <option value={-1}>Choose a date...</option>
-                    {citySessions.map((session, index) => (
-                      <option key={index} value={index}>
-                        {session.date ? formatDate(session.date) : 'Date TBD'} {session.venue && `- ${session.venue}`}
+              {isSpecificDates ? (
+                <select
+                  value={selectedDate || ''}
+                  onChange={(e) => setSelectedDate && setSelectedDate(e.target.value)}
+                  className="form-select"
+                  required
+                >
+                  <option value="">Choose a date...</option>
+                  {activeSession.specificDates.map((sd, sidx) => {
+                    const d = new Date(sd.date || sd);
+                    const iso = toIsoSafe(d);
+                    return (
+                      <option key={sidx} value={iso}>
+                        {formatSessionDate(d)}{sd.time ? ` (${sd.time})` : ''}
                       </option>
-                    ))}
-                  </>
-                ) : (
-                  <option value={0}>
-                    {singleSession?.date ? formatDate(singleSession.date) : 'Date TBD'} {singleSession?.venue && `- ${singleSession.venue}`}
+                    );
+                  })}
+                </select>
+              ) : hasDateRange ? (
+                <select
+                  value={selectedDate || ''}
+                  onChange={(e) => setSelectedDate && setSelectedDate(e.target.value)}
+                  className="form-select"
+                  required
+                >
+                  <option value="">Choose a date...</option>
+                  {rangeDates.map((d, didx) => (
+                    <option key={didx} value={toIsoSafe(d)}>
+                      {formatSessionDate(d)}
+                    </option>
+                  ))}
+                </select>
+              ) : hasMultipleSessions ? (
+                <select
+                  value={selectedDate || ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (setSelectedDate) setSelectedDate(val);
+                    const idx = citySessions.findIndex(s => toIsoSafe(s.date) === val);
+                    if (setSelectedSessionIndex) setSelectedSessionIndex(idx);
+                  }}
+                  className="form-select"
+                  required
+                >
+                  <option value="">Choose a date...</option>
+                  {citySessions.map((session, index) => (
+                    <option key={index} value={toIsoSafe(session.date)}>
+                      {session.date ? formatSessionDate(session.date) : 'Date TBD'}{session.venue ? ` - ${session.venue}` : ''}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <select
+                  disabled
+                  className="form-select form-select-disabled"
+                >
+                  <option>
+                    {activeSession?.date ? formatSessionDate(activeSession.date) : 'Date TBD'}{activeSession?.venue ? ` - ${activeSession.venue}` : ''}
                   </option>
-                )}
-              </select>
+                </select>
+              )}
             </div>
           );
         })()}

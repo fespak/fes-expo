@@ -25,7 +25,20 @@ const eventSchema = new Schema(
       {
         name: { type: String, required: true }, // e.g., "Islamabad"
         venue: { type: String },
-        date: { type: Date, required: true }, // Date specific to this city
+        date: { type: Date, required: true }, // Primary/first date specific to this city
+        endDate: { type: Date }, // Optional end date for multi-day continuous range
+        multiDayType: {
+          type: String,
+          enum: ["range", "specific"],
+          default: "range",
+        },
+        specificDates: [
+          {
+            date: { type: Date, required: true },
+            time: { type: String, default: "12:00" },
+            endTime: { type: String },
+          },
+        ],
       },
     ],
     formFields: [

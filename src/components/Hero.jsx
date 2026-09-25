@@ -1,63 +1,91 @@
+"use client";
 import Button from "./Button";
-import { heroContent, studyDestinations } from "@/data/expoData";
-import { FaCircle } from "react-icons/fa";
+import { studyDestinations, expoStats } from "@/data/expoData";
 import Flag from "react-world-flags";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center gradient-hero overflow-hidden pt-10"
+      className="relative bg-[#021a0e] bg-gradient-to-b from-[#021a0e] via-[#042b18] to-[#021a0e] pt-28 sm:pt-36 pb-16 lg:pb-24 border-b border-white/5"
     >
-      {/* Background Decorations */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#9bc65d]/20 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#3f8dcd]/10 rounded-full blur-3xl" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
-              <FaCircle className="w-2 h-2 text-[#9bc65d] animate-pulse" />
-              <span className="text-white text-sm font-medium">May 2026 • 7 Cities Across Pakistan</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Heading & Content */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            {/* Context Line */}
+            <div className="mb-3 text-[#9be600] font-bold text-sm sm:text-base tracking-wider uppercase">
+              19th – 29th October 2026 • 8 Cities Across Pakistan
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight animate-fade-in">
-              {heroContent.title}
-            </h1>
+            {/* Main Headline styled like the official poster */}
+            <div className="mb-2">
+              <span className="block font-cursive text-3xl sm:text-5xl lg:text-6xl text-white tracking-wide">
+                Study Abroad
+              </span>
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-white tracking-tight leading-none">
+                EX<span className="text-[#9be600]">P</span>O
+              </h1>
+            </div>
 
-            <p className="text-xl sm:text-2xl text-white/90 font-medium mb-4 animate-slide-up">
-              {heroContent.subtitle}
+            {/* Official Tagline */}
+            <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#facc15] mb-5">
+              We Engineer Your Future
             </p>
 
-            <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto lg:mx-0 animate-slide-up" style={{ animationDelay: "0.2s" }}>
-              {heroContent.description}
+            {/* Description */}
+            <p className="text-base sm:text-lg text-white/90 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Pakistan&apos;s premier higher education expo by <strong>FES Higher Education Consultants</strong> (23 Years of Excellence). Meet official delegates from 250+ top global universities, get <strong>100% off application processing fees</strong>, and secure direct spot assessments.
             </p>
+
+            {/* Highlight Bullets */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-sm text-white/85 mb-8 font-medium">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#9be600]" />
+                11:00 AM – 5:00 PM
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#9be600]" />
+                100% FREE Entry
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#9be600]" />
+                100% Off Processing Fee
+              </span>
+            </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10 animate-slide-up" style={{ animationDelay: "0.4s" }}>
-              <Button variant="primary" size="lg" href="/register/study-work-around-the-globe">
-                Register Now
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+              <Button 
+                variant="primary" 
+                size="lg" 
+                href="/register/study-abroad-expo-october-2026"
+                className="text-base sm:text-lg px-8 py-3.5 shadow-xl shadow-[#9be600]/25"
+              >
+                Register for Free Entry
               </Button>
-              <Button variant="outline" size="lg" href="#schedule">
-                View Schedule
+              <Button 
+                variant="outline" 
+                size="lg" 
+                href="#schedule"
+                className="text-base sm:text-lg px-8 py-3.5"
+              >
+                View 8 Cities Schedule
               </Button>
             </div>
 
             {/* Study Destinations */}
-            <div className="animate-slide-up" style={{ animationDelay: "0.6s" }}>
-              <p className="text-white/70 text-sm mb-3">Explore top study destinations:</p>
-              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+            <div>
+              <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-2.5">
+                Popular Destinations:
+              </p>
+              <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
                 {studyDestinations.map((dest) => (
                   <span
                     key={dest.name}
-                    className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm hover:bg-white/20 transition-colors"
+                    className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg px-2.5 py-1 text-white text-xs font-medium transition-colors"
                   >
-                    <Flag code={dest.code} className="w-5 h-4 rounded-sm object-cover" />
+                    <Flag code={dest.code} className="w-4 h-3 rounded-xs object-cover" />
                     {dest.name}
                   </span>
                 ))}
@@ -65,24 +93,34 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Hero Image */}
-          <div className="relative flex items-center justify-center mt-12 lg:mt-0 animate-fade-in" style={{ animationDelay: "0.8s" }}>
-            <div className="relative w-full max-w-sm sm:max-w-lg aspect-square">
-              {/* Hero Image */}
-              <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
-                <img 
-                  src="/images/hero3.jpeg" 
-                  alt="FES Study & Work Around the Globe 2026" 
-                  className="w-full h-full object-cover"
+          {/* Right Column: Hero Poster Image */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-md sm:max-w-lg lg:max-w-full">
+              <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-[#032113]">
+                <img
+                  src="/fes-study-abroad-expo.jpg"
+                  alt="FES Study Abroad Expo 2026 - We Engineer Your Future"
+                  className="w-full h-auto object-cover block"
                 />
-                {/* Overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a2e]/40 to-transparent" />
               </div>
             </div>
           </div>
         </div>
-      </div>
 
+        {/* Stats Grid */}
+        <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {expoStats.map((stat, idx) => (
+            <div key={idx}>
+              <p className="text-3xl sm:text-4xl font-black text-[#9be600] mb-1">
+                {stat.value}
+              </p>
+              <p className="text-white/70 text-xs sm:text-sm font-medium">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -10,24 +10,26 @@ export default function Button({
   href,
   ...props 
 }) {
-  const baseStyles = "inline-flex items-center justify-center font-semibold rounded-full transition-all duration-300 cursor-pointer";
+  const baseStyles = "inline-flex items-center justify-center font-bold rounded-full transition-all duration-300 cursor-pointer text-center select-none active:scale-[0.98]";
   
   const variants = {
-    primary: "bg-[#9bc65d] text-white hover:bg-[#8ab54d] hover:shadow-lg hover:shadow-[#9bc65d]/30",
-    secondary: "bg-[#3f8dcd] text-white hover:bg-[#2d7ab8] hover:shadow-lg hover:shadow-[#3f8dcd]/30",
-    outline: "border-2 border-white text-white hover:bg-white hover:text-[#3f8dcd]",
-    outlineGreen: "border-2 border-[#9bc65d] text-[#9bc65d] hover:bg-[#9bc65d] hover:text-white",
-    outlineBlue: "border-2 border-[#3f8dcd] text-[#3f8dcd] hover:bg-[#3f8dcd] hover:text-white",
+    primary: "bg-[#9be600] text-[#032b17] hover:bg-[#a8f000] hover:shadow-xl hover:shadow-[#9be600]/30 hover:-translate-y-0.5",
+    emerald: "bg-[#064e2b] text-white hover:bg-[#095f36] border border-[#9be600]/30 hover:shadow-xl hover:shadow-[#064e2b]/40 hover:-translate-y-0.5",
+    secondary: "bg-white text-[#032b17] hover:bg-[#f4fbf0] hover:shadow-lg hover:-translate-y-0.5",
+    outline: "border-2 border-white/80 text-white hover:bg-white hover:text-[#032b17] backdrop-blur-sm hover:-translate-y-0.5",
+    outlineLime: "border-2 border-[#9be600] text-[#9be600] hover:bg-[#9be600] hover:text-[#032b17] hover:-translate-y-0.5",
+    outlineGreen: "border-2 border-[#9be600] text-[#9be600] hover:bg-[#9be600] hover:text-[#032b17]",
+    outlineBlue: "border-2 border-white/80 text-white hover:bg-white hover:text-[#032b17]",
   };
 
   const sizes = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3 text-base",
-    lg: "px-8 py-4 text-lg",
-    xl: "px-10 py-5 text-xl",
+    sm: "px-4 py-2 text-xs sm:text-sm font-semibold",
+    md: "px-6 py-2.5 sm:py-3 text-sm sm:text-base font-bold",
+    lg: "px-7 py-3.5 sm:py-4 text-base sm:text-lg font-bold",
+    xl: "px-9 py-4 sm:py-5 text-lg sm:text-xl font-extrabold",
   };
 
-  const classes = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
+  const classes = `${baseStyles} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`;
 
   const handleClick = (e) => {
     // If it's a registration button or link, track it
@@ -35,7 +37,6 @@ export default function Button({
       sendGAEvent('event', 'register_button_click', { button_location: href || 'unknown' });
     }
     
-    // Call original onClick if provided
     if (onClick) {
       onClick(e);
     }

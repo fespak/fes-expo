@@ -1,28 +1,29 @@
-// JSON-LD Structured Data Component for FES Study Abroad FEST
-// This helps search engines understand the content better
+// JSON-LD Structured Data Component for FES Study Abroad EXPO 2026
 
 export function OrganizationSchema() {
   const organizationData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "FES Higher Education Consultants",
-    alternateName: "FES Study & Work Expo",
+    alternateName: "FES Study Abroad Expo",
     url: "https://www.fesexpo.com",
     logo: "https://www.fesexpo.com/images/logo.png",
     description:
-      "Pakistan's leading education consultancy providing study & work abroad guidance to Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.",
+      "Pakistan's premier education consultancy with 23 years of excellence providing study abroad guidance for UK, USA, Australia, Canada, Europe, Malaysia, and UAE.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
       addressLocality: "Lahore",
     },
     sameAs: [
-      "https://www.facebook.com/fesconsultants",
-      "https://www.instagram.com/fesconsultants",
-      "https://www.linkedin.com/company/fesconsultants",
+      "https://www.facebook.com/fespak1/",
+      "https://www.instagram.com/fespakistan/",
+      "https://www.linkedin.com/company/fes-higher-education-consultants/",
+      "https://www.youtube.com/@FESHigherEducationConsultants",
     ],
     contactPoint: {
       "@type": "ContactPoint",
+      telephone: "+923418454888",
       contactType: "customer service",
       availableLanguage: ["English", "Urdu"],
     },
@@ -37,18 +38,18 @@ export function OrganizationSchema() {
 }
 
 export function EventSchema({ events }) {
-  const eventsData = events.map((event) => ({
+  const eventsData = (events || []).map((event) => ({
     "@context": "https://schema.org",
     "@type": "EducationEvent",
-    name: `FES Study & Work Around the Globe 2026 - ${event.city}`,
-    description: `Join the FES Study & Work Around the Globe Expo in ${event.city}. Meet university representatives and get personalized counselling for study + work options in Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.`,
-    startDate: `2026-07-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T11:00:00+05:00`,
-    endDate: `2026-07-${event.date.split(" ")[0].replace(/\D/g, "").padStart(2, "0")}T17:00:00+05:00`,
+    name: `FES Study Abroad EXPO 2026 - ${event.city}`,
+    description: `Attend the FES Study Abroad EXPO 2026 in ${event.city} on ${event.date}. Meet 250+ university delegates, get 100% off application processing fees, and on-spot profile assessment. 11:00 AM – 5:00 PM with Free Entry.`,
+    startDate: "2026-10-19T11:00:00+05:00",
+    endDate: "2026-10-29T17:00:00+05:00",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      name: event.location.split(",")[0],
+      name: event.location,
       address: {
         "@type": "PostalAddress",
         streetAddress: event.location,
@@ -59,25 +60,17 @@ export function EventSchema({ events }) {
     organizer: {
       "@type": "Organization",
       name: "FES Higher Education Consultants",
-      url: "https://fesconsultants.com",
+      url: "https://www.fespak.com",
     },
-    image: "https://www.fesexpo.com/images/hero3.jpeg",
+    image: "https://www.fesexpo.com/fes-study-abroad-expo.jpg",
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "PKR",
       availability: "https://schema.org/InStock",
-      url: `https://www.fesexpo.com/register/${event.city.toLowerCase()}`,
-    },
-    performer: {
-      "@type": "Organization",
-      name: "International University Representatives",
+      url: "https://www.fesexpo.com/register/study-abroad-expo-october-2026",
     },
     isAccessibleForFree: true,
-    audience: {
-      "@type": "Audience",
-      audienceType: "Students seeking international education and career opportunities",
-    },
   }));
 
   return (
@@ -97,11 +90,11 @@ export function WebsiteSchema() {
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "FES Study & Work Around the Globe 2026",
-    alternateName: "FES Study & Work Expo",
+    name: "FES Study Abroad EXPO 2026",
+    alternateName: "FES Expo",
     url: "https://www.fesexpo.com",
     description:
-      "Pakistan's premier study & work expo featuring opportunities in Malaysia, China, Türkiye, South Korea, Thailand, Dubai and more.",
+      "Official website for FES Study Abroad EXPO 2026. Free entry education fair in Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., and Abbottabad.",
     publisher: {
       "@type": "Organization",
       name: "FES Higher Education Consultants",
@@ -121,26 +114,6 @@ export function WebsiteSchema() {
   );
 }
 
-export function BreadcrumbSchema({ items }) {
-  const breadcrumbData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
-    />
-  );
-}
-
 export function FAQSchema() {
   const faqData = {
     "@context": "https://schema.org",
@@ -148,50 +121,34 @@ export function FAQSchema() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What is FES Study & Work Around the Globe Expo 2026?",
+        name: "What is FES Study Abroad EXPO 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "FES Study & Work Around the Globe Expo 2026 is Pakistan's premier international education and career event where students can meet representatives from universities across Malaysia, China, Türkiye, South Korea, Thailand, and Dubai. The Expo features 100% off processing fees and personalized counselling.",
+          text: "FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair organized by FES Higher Education Consultants with 23 years of excellence. Students meet delegates from 250+ international universities from the UK, USA, Australia, Canada, Europe, and Asia with 100% processing fee waiver.",
         },
       },
       {
         "@type": "Question",
-        name: "Where will the FES Expo be held in 2026?",
+        name: "Where and when is the FES Study Abroad Expo held?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The FES Study & Work Around the Globe Expo 2026 will be held in 6 cities across Pakistan: Peshawar (July 11), Abbottabad (July 13), Attock (July 14), Mardan (July 15), Rawalpindi (July 16), and Lahore (July 18).",
+          text: "The Expo takes place from 19th to 29th October across 8 cities: Lahore (19th & 26th Oct), Islamabad (20th & 27th Oct), Rawalpindi (20th & 27th Oct), Peshawar (21st & 28th Oct), Attock (22nd Oct), Mardan (23rd Oct), Wah Cantt. (24th Oct), and Abbottabad (29th Oct) from 11:00 AM to 5:00 PM.",
         },
       },
       {
         "@type": "Question",
-        name: "Is entry to FES Expo free?",
+        name: "Is entry to the FES Study Abroad Expo free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, entry to the FES Study & Work Around the Globe Expo is completely free. Students can register online to secure their spot and gain access to all sessions and assessments.",
+          text: "Yes, entry to the Expo is 100% FREE for all students and parents. Pre-registering online provides fast-track access.",
         },
       },
       {
         "@type": "Question",
-        name: "Which countries are represented at the Expo?",
+        name: "What is the helpline number for the Expo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Expo features opportunities in Malaysia, China, Türkiye, South Korea, Thailand, and Dubai.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the 100% Processing Fee Waiver?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The 100% Processing Fee Waiver is an exclusive promotion during the July 2026 Expo. Students who register and apply to partner universities during the event will pay zero application processing fees.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What should I bring to the Expo?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Bring your academic records, transcripts, and passport copies. This will help maximize your one-on-one sessions and enable direct spot assessments by university representatives.",
+          text: "Students can call or WhatsApp the official helpline at 0341-8454888 or visit www.fespak.com.",
         },
       },
     ],
