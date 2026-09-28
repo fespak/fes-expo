@@ -1,7 +1,7 @@
 "use client";
 import ExpoCard from "./ExpoCard";
-import { expoSchedule, contactInfo } from "@/data/expoData";
-import { FaPhoneAlt } from "react-icons/fa";
+import { expoSchedule, contactInfo, branchCoordinates } from "@/data/expoData";
+import { FaPhoneAlt, FaMapMarkerAlt, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function ExpoSchedule() {
   return (
@@ -24,7 +24,7 @@ export default function ExpoSchedule() {
         </div>
 
         {/* Expo Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {expoSchedule.map((expo) => (
             <ExpoCard
               key={expo.id}
@@ -33,12 +33,54 @@ export default function ExpoSchedule() {
               date={expo.date}
               datesList={expo.datesList}
               time={expo.time}
+              mapUrl={expo.mapUrl}
             />
           ))}
         </div>
 
+        {/* All Branches Google Maps Quick Links */}
+        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#032113] border border-white/10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+            <div>
+              <span className="text-xs font-bold text-[#9be600] uppercase tracking-wider block mb-1">
+                FES Branches Across Pakistan
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black text-white">
+                Find Your Branch on Google Maps
+              </h3>
+            </div>
+            <p className="text-white/60 text-xs sm:text-sm max-w-md">
+              Need directions? Tap any branch below to view its exact location in Google Maps.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {branchCoordinates.map((branch) => (
+              <a
+                key={branch.name}
+                href={branch.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-[#9be600] text-white/90 hover:text-[#021a0e] border border-white/10 hover:border-[#9be600] transition-all group shadow-xs"
+                title={`View ${branch.name} location on Google Maps`}
+              >
+                <div className="flex items-center gap-2.5 truncate">
+                  <FaMapMarkerAlt className="text-[#9be600] group-hover:text-[#021a0e] text-sm shrink-0 transition-colors" />
+                  <span className="text-xs font-bold truncate">
+                    {branch.name}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9be600] group-hover:text-[#021a0e] shrink-0 ml-2">
+                  <span>Maps</span>
+                  <FaExternalLinkAlt className="text-[9px]" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
         {/* Support Strip */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#032113] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-8 p-6 rounded-2xl bg-[#032113] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <h4 className="text-white font-bold text-base">Questions about venues or timing?</h4>
             <p className="text-white/60 text-xs sm:text-sm">Reach out to our representative directly via call or WhatsApp.</p>

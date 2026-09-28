@@ -9,7 +9,7 @@ export function OrganizationSchema() {
     url: "https://www.fesexpo.com",
     logo: "https://www.fesexpo.com/images/logo.png",
     description:
-      "Pakistan's premier education consultancy with 23 years of excellence providing study abroad guidance for UK, USA, Australia, Canada, Europe, Malaysia, and UAE.",
+      "Pakistan's premier education consultancy with 23 years of excellence providing study abroad guidance for UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, and Poland.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
@@ -18,8 +18,8 @@ export function OrganizationSchema() {
     sameAs: [
       "https://www.facebook.com/fespak1/",
       "https://www.instagram.com/fespakistan/",
-      "https://www.linkedin.com/company/fes-higher-education-consultants/",
-      "https://www.youtube.com/@FESHigherEducationConsultants",
+      "https://www.linkedin.com/company/fesconsultants",
+      "https://www.youtube.com/channel/UCdfCutaMB7I51qb6t7gmoJw",
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -124,7 +124,7 @@ export function FAQSchema() {
         name: "What is FES Study Abroad EXPO 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair organized by FES Higher Education Consultants with 23 years of excellence. Students meet delegates from 250+ international universities from the UK, USA, Australia, Canada, Europe, and Asia with 100% processing fee waiver.",
+          text: "FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair organized by FES Higher Education Consultants with 23 years of excellence. Students meet delegates from 250+ international universities from the UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, and Poland with 100% processing fee waiver.",
         },
       },
       {

@@ -77,7 +77,7 @@ export default function Hero() {
             {/* Study Destinations */}
             <div>
               <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-2.5">
-                Popular Destinations:
+                Study Destinations:
               </p>
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
                 {studyDestinations.map((dest) => (

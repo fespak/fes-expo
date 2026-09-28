@@ -1,6 +1,6 @@
 # FES Study Abroad EXPO 2026 - We Engineer Your Future
 
-FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair, organized by FES Higher Education Consultants (celebrating 23 Years of Excellence). It connects Pakistani students and parents directly with official delegates from over 250+ top global universities across the UK, USA, Australia, Canada, Europe, Malaysia, UAE, and Asia.
+FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair, organized by FES Higher Education Consultants (celebrating 23 Years of Excellence). It connects Pakistani students and parents directly with official delegates from over 250+ top global universities across UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, and Poland.
 
 ## Key Information
 - **Organizer**: FES Higher Education Consultants (23 Years of Excellence)
@@ -8,29 +8,32 @@ FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair, organize
 - **Tagline**: We Engineer Your Future
 - **Dates**: October 19th – October 29th, 2026
 - **Time**: 11:00 AM – 5:00 PM
-- **Locations**: 
-  - Lahore: October 19th & 26th (Sundays) — FES Office, Lahore
-  - Islamabad: October 20th & 27th (Mondays) — FES Office, Islamabad
-  - Rawalpindi: October 20th & 27th (Mondays) — FES Office, Rawalpindi
-  - Peshawar: October 21st & 28th (Tuesdays) — FES Office, Peshawar
-  - Attock: October 22nd (Wednesday) — FES Office, Attock
-  - Mardan: October 23rd (Thursday) — FES Office, Mardan
-  - Wah Cantt.: October 24th (Friday) — FES Office, Wah Cantt.
-  - Abbottabad: October 29th (Wednesday) — FES Office, Abbottabad
+- **Study Destinations**: UK | UAE | Canada | USA | Australia | Malaysia | France | Germany | Hungary | Ireland | Netherlands | Sweden | China | New Zealand | Türkiye | Vietnam | Poland
+- **Branches & Locations (Verified Google Maps Listings)**:
+  - Lahore: Office # 31/2, Upper Ground, Mall of Lahore, 172 Tufail Rd, Cantt, Lahore (31.5292971, 74.3787239) — https://www.google.com/maps/place/FES+Consultants+Lahore/@31.5292971,74.3787239,17z/data=!3m1!4b1!4m6!3m5!1s0x3919050b86e39fff:0x7f76ba601286b706!8m2!3d31.5292971!4d74.3787239!16s%2Fg%2F11bxfydcq1
+  - Rawalpindi: Office 104-104A, 1st Floor, Kohistan Tower, Mehfooz Shaheed Rd, Saddar, Rawalpindi (33.5982439, 73.0459932) — https://maps.app.goo.gl/YQKTnbdx2RjUh73X8
+  - Gujranwala: Building No 163, Mumtaz Market, near Storm Fiber Office, Civil Lines, Gujranwala (32.1808968, 74.1845262) — https://www.google.com/maps/place/FES+Consultants+Gujranwala/@32.1808968,74.1845262,17z/data=!3m1!4b1!4m6!3m5!1s0x391927f152f6898f:0xa18d0afeaf459d38!8m2!3d32.1808968!4d74.1845262!16s%2Fg%2F11y4n233st
+  - Wah Cantonment: Office 28-30, Al Kareem Arcade, Main GT Rd, opposite Kohistan Enclave, Wah Cantt (33.7701869, 72.7218573) — https://www.google.com/maps/place/FES+WAH/@33.7701869,72.7218573,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfa76af80739f1:0x1ee016fa3ed2f0f8!8m2!3d33.7701869!4d72.7218573!16s%2Fg%2F11lz2mv70p
+  - Attock: G-2 Hall, Ground Floor, Z&K Business Centre, Kamra Rd, opposite Khushal Cash & Carry, Attock (33.810102, 72.3615205) — https://www.google.com/maps/place/FES+Consultants+Attock/@33.810102,72.3615205,17z/data=!3m1!4b1!4m6!3m5!1s0x38df19b28dbf2813:0xb99cecbe0b8ad0df!8m2!3d33.810102!4d72.3615205!16s%2Fg%2F11nb79y6xt
+  - Peshawar Dean's Trade Center: Office # LG 425-427, Dean's Trade center, near Zong Head Office, Peshawar Cantt (34.0076449, 71.5240344) — https://www.google.com/maps/place/FES+Consultants/@34.0076449,71.5240344,17z/data=!3m1!4b1!4m6!3m5!1s0x38d91724a9592b9b:0x6dfd49e80bb69821!8m2!3d34.0076449!4d71.5240344!16s%2Fg%2F11n64pkvj9
+  - Abbottabad: Ground Floor, Mehboob Tower, Mansehra Rd, near Bank AL Habib Supply, Abbottabad (34.1750552, 73.2269472) — https://www.google.com/maps/place/FES+Consultants+Abbottabad/@34.1750552,73.2269472,17z/data=!3m1!4b1!4m6!3m5!1s0x38de3107293362af:0xa1cff92db25a3518!8m2!3d34.1750552!4d73.2269472!16s%2Fg%2F11b6csp09k
+  - Mardan: Office 4-6, 1st Floor, Mardan City Center, Qazi Bashir Ahmad Road, Mardan Cantt (34.1973123, 72.0366106) — https://www.google.com/maps/place/FES+Consultants+Mardan/@34.1973123,72.0366106,17z/data=!3m1!4b1!4m6!3m5!1s0x38decbfb74d6b6e1:0x171cb02a14cde54f!8m2!3d34.1973123!4d72.0366106!16s%2Fg%2F11qrkpn39d
 - **Entry**: 100% FREE for all students & parents
 
 ## Special Event Promo: 100% Off Processing Fee
-A highlight of the expo is the **100% Processing Fee Waiver** for all students who apply to partner universities during the event across all 8 cities.
+A highlight of the expo is the **100% Processing Fee Waiver** for all students who apply to partner universities during the event across all cities.
 - **Benefits**: Zero application processing fee.
 - **Features**: Direct spot assessment, one-on-one consultation with international university delegates, and visa counseling.
 
 ## Why Attend?
-- **Global Universities**: 250+ partner universities from UK, USA, Australia, Canada, Germany, Ireland, Malaysia, UAE, etc.
+- **Global Universities**: 250+ partner universities from UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, and Poland.
 - **Personalized Guidance**: One-on-one sessions for scholarships, fee waivers, and visa guidance.
 - **Free Spot Assessment**: Bring your academic transcripts and documents for instant evaluation.
 
-## Contact & Registration
+## Contact & Social Links
 - **Official Website**: https://www.fesexpo.com / https://www.fespak.com
 - **Register Now**: https://www.fesexpo.com/register/study-abroad-expo-october-2026
 - **Helpline**: 0341-8454888 (+92 341 8454888)
 - **Email**: info@fespak.com
+- **LinkedIn**: https://www.linkedin.com/company/fesconsultants
+- **YouTube**: https://www.youtube.com/channel/UCdfCutaMB7I51qb6t7gmoJw

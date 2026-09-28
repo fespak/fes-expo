@@ -1,7 +1,7 @@
 "use client";
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaArrowRight } from "react-icons/fa";
 
-export default function ExpoCard({ city, location, date, datesList, time }) {
+export default function ExpoCard({ city, location, date, datesList, time, mapUrl }) {
   return (
     <div className="bg-[#032113] rounded-2xl p-6 border border-white/10 hover:border-[#9be600]/60 transition-all duration-200 flex flex-col justify-between hover-lift">
       <div>
@@ -42,16 +42,39 @@ export default function ExpoCard({ city, location, date, datesList, time }) {
 
           <div className="flex items-start gap-2 text-white/70">
             <FaMapMarkerAlt className="text-[#facc15] text-xs mt-1 shrink-0" />
-            <span className="text-xs leading-relaxed">{location}</span>
+            {mapUrl ? (
+              <a
+                href={mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs leading-relaxed hover:text-[#9be600] transition-colors underline decoration-white/20 hover:decoration-[#9be600]"
+                title="View location on Google Maps"
+              >
+                {location}
+              </a>
+            ) : (
+              <span className="text-xs leading-relaxed">{location}</span>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Button */}
-      <div>
+      {/* Buttons */}
+      <div className="space-y-2.5 pt-4 border-t border-white/10">
+        {mapUrl && (
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-[#9be600] text-white/90 hover:text-[#021a0e] border border-white/10 hover:border-[#9be600] font-bold text-xs uppercase tracking-wider transition-all duration-200 group text-center"
+          >
+            <FaMapMarkerAlt className="text-[#9be600] group-hover:text-[#021a0e] text-xs shrink-0 transition-colors" />
+            <span>View Location on Google Maps</span>
+          </a>
+        )}
         <a
           href="/register/study-abroad-expo-october-2026"
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] font-bold text-xs uppercase tracking-wider transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] font-bold text-xs uppercase tracking-wider transition-colors shadow-sm text-center"
         >
           <span>Register Now</span>
           <FaArrowRight className="text-xs" />

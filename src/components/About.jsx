@@ -1,22 +1,7 @@
 "use client";
-import { aboutContent } from "@/data/expoData";
+import { aboutContent, studyDestinations } from "@/data/expoData";
 import { FaGlobe, FaUniversity, FaGift } from "react-icons/fa";
 import Flag from "react-world-flags";
-
-const keyCountries = [
-  { name: "United Kingdom", code: "GB" },
-  { name: "Australia", code: "AU" },
-  { name: "United States", code: "US" },
-  { name: "Canada", code: "CA" },
-  { name: "Germany", code: "DE" },
-  { name: "Ireland", code: "IE" },
-  { name: "Malaysia", code: "MY" },
-  { name: "Türkiye", code: "TR" },
-  { name: "UAE / Dubai", code: "AE" },
-  { name: "China", code: "CN" },
-  { name: "New Zealand", code: "NZ" },
-  { name: "Singapore", code: "SG" },
-];
 
 export default function About() {
   return (
@@ -73,18 +58,18 @@ export default function About() {
               <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
                 <div>
                   <h3 className="text-xl font-bold text-white">Study Destinations</h3>
-                  <p className="text-xs text-white/60">Meet representatives from:</p>
+                  <p className="text-xs text-white/60">Meet representatives from 17 top countries:</p>
                 </div>
                 <FaGlobe className="text-[#9be600] text-2xl" />
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 mb-6">
-                {keyCountries.map((dest) => (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 mb-6 max-h-[380px] overflow-y-auto pr-1">
+                {studyDestinations.map((dest) => (
                   <div
                     key={dest.name}
-                    className="flex items-center gap-2.5 p-2.5 bg-white/5 hover:bg-white/10 rounded-xl border border-white/5 transition-colors"
+                    className="flex items-center gap-2 p-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/5 transition-colors"
                   >
-                    <Flag code={dest.code} className="w-5 h-4 rounded-xs object-cover shrink-0" />
+                    <Flag code={dest.code} className="w-5 h-3.5 rounded-xs object-cover shrink-0" />
                     <span className="text-xs font-semibold text-white/90 truncate">{dest.name}</span>
                   </div>
                 ))}

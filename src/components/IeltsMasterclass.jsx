@@ -43,7 +43,7 @@ export default function SpecialOffers() {
                 </h2>
 
                 <p className="text-white/80 text-base sm:text-lg mb-8 leading-relaxed">
-                  Attend the FES Study Abroad Expo 2026 across Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., or Abbottabad and receive a <strong>full 100% processing fee discount</strong> on applications submitted at the event.
+                  Attend the FES Study Abroad Expo 2026 across Lahore, Rawalpindi, Gujranwala, Wah Cantonment, Attock, Peshawar, Abbottabad, or Mardan and receive a <strong>full 100% processing fee discount</strong> on applications submitted at the event.
                 </p>
 
                 <div className="space-y-3 mb-8 text-sm text-white/80">

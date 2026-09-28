@@ -1,4 +1,16 @@
-import { FaEnvelope, FaPhone, FaGlobe, FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube, FaMapMarkerAlt, FaAward } from "react-icons/fa";
+import { 
+  FaEnvelope, 
+  FaPhone, 
+  FaGlobe, 
+  FaFacebookF, 
+  FaLinkedinIn, 
+  FaInstagram, 
+  FaYoutube, 
+  FaMapMarkerAlt, 
+  FaAward, 
+  FaExternalLinkAlt 
+} from "react-icons/fa";
+import { branchCoordinates, studyDestinations } from "@/data/expoData";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,17 +22,6 @@ export default function Footer() {
     { name: "100% Fee Waiver", href: "#offers" },
     { name: "Preparation Tips", href: "#tips" },
     { name: "Register Free", href: "/register/study-abroad-expo-october-2026" },
-  ];
-
-  const citiesList = [
-    "Lahore (19th & 26th Oct)",
-    "Islamabad (20th & 27th Oct)",
-    "Rawalpindi (20th & 27th Oct)",
-    "Peshawar (21st & 28th Oct)",
-    "Attock (22nd Oct)",
-    "Mardan (23rd Oct)",
-    "Wah Cantt. (24th Oct)",
-    "Abbottabad (29th Oct)",
   ];
 
   return (
@@ -51,7 +52,7 @@ export default function Footer() {
             </p>
 
             <p className="text-white/70 text-sm leading-relaxed mb-6">
-              FES Study Abroad EXPO 2026 brings direct representation from over 250+ top global universities across 7 key cities in Pakistan, offering 100% processing fee waivers, spot assessments, and visa guidance.
+              FES Study Abroad EXPO 2026 brings direct representation from over 250+ top global universities across Pakistan, offering 100% processing fee waivers, spot assessments, and visa guidance.
             </p>
 
             {/* Social Links */}
@@ -75,7 +76,7 @@ export default function Footer() {
                 <FaInstagram />
               </a>
               <a 
-                href="https://www.linkedin.com/company/fes-higher-education-consultants/" 
+                href="https://www.linkedin.com/company/fesconsultants" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="w-9 h-9 bg-white/10 hover:bg-[#9be600] hover:text-[#032b17] rounded-full flex items-center justify-center text-sm transition-all"
@@ -84,7 +85,7 @@ export default function Footer() {
                 <FaLinkedinIn />
               </a>
               <a 
-                href="https://www.youtube.com/@FESHigherEducationConsultants" 
+                href="https://www.youtube.com/channel/UCdfCutaMB7I51qb6t7gmoJw" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="w-9 h-9 bg-white/10 hover:bg-[#9be600] hover:text-[#032b17] rounded-full flex items-center justify-center text-sm transition-all"
@@ -114,16 +115,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* 8 Cities Tour Column (3 cols) */}
+          {/* Branches & Google Maps Links (3 cols) */}
           <div className="lg:col-span-3">
-            <h4 className="font-extrabold text-white text-base mb-5 uppercase tracking-wider text-[#9be600]">
-              8 Cities Tour
+            <h4 className="font-extrabold text-white text-base mb-2 uppercase tracking-wider text-[#9be600]">
+              Our Branches
             </h4>
+            <p className="text-white/50 text-xs mb-4">View location on Google Maps:</p>
             <ul className="space-y-2 text-xs sm:text-sm text-white/75">
-              {citiesList.map((c) => (
-                <li key={c} className="flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-[#9be600] text-xs shrink-0" />
-                  <span>{c}</span>
+              {branchCoordinates.map((b) => (
+                <li key={b.name}>
+                  <a
+                    href={b.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-white/80 hover:text-[#9be600] group transition-colors py-0.5"
+                    title={`View ${b.name} on Google Maps`}
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <FaMapMarkerAlt className="text-[#9be600] text-xs shrink-0" />
+                      <span className="truncate">{b.name}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#9be600] group-hover:underline shrink-0 ml-2">
+                      <span>Map</span>
+                      <FaExternalLinkAlt className="text-[9px]" />
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -164,13 +180,38 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Study Destinations Bar */}
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h5 className="text-xs uppercase font-extrabold tracking-wider text-[#9be600]">
+              Study Destinations
+            </h5>
+            <span className="text-xs text-white/50">
+              Meet representatives & delegates from 17 premier study abroad countries
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {studyDestinations.map((dest, idx) => (
+              <span
+                key={dest.name}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white/85 font-medium hover:border-[#9be600]/40 transition-colors"
+              >
+                <span>{dest.name}</span>
+                {idx < studyDestinations.length - 1 && (
+                  <span className="text-white/20 ml-1 hidden sm:inline">•</span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10 py-6 bg-[#011007]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
           <p>© {currentYear} FES Higher Education Consultants. All rights reserved. 23 Years of Excellence.</p>
-          <div className="flex gap-6">
+          <div className="flex gap-6 items-center">
             <span className="text-[#9be600] font-semibold">We Engineer Your Future</span>
             <span>Pakistan • UAE • UK • Malaysia</span>
           </div>
