@@ -42,12 +42,12 @@ export const branchCoordinates = [
     mapUrl: "https://www.google.com/maps/place/FES+Consultants+Attock/@33.810102,72.3615205,17z/data=!3m1!4b1!4m6!3m5!1s0x38df19b28dbf2813:0xb99cecbe0b8ad0df!8m2!3d33.810102!4d72.3615205!16s%2Fg%2F11nb79y6xt",
   },
   {
-    name: "Peshawar Dean's Trade Center",
+    name: "Peshawar",
     title: "FES Consultants Peshawar",
-    address: "Office # LG 425-427, Dean's Trade center, near Zong Head Office, Peshawar Cantonment, Peshawar",
-    lat: 34.0076449,
-    lng: 71.5240344,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants/@34.0076449,71.5240344,17z/data=!3m1!4b1!4m6!3m5!1s0x38d91724a9592b9b:0x6dfd49e80bb69821!8m2!3d34.0076449!4d71.5240344!16s%2Fg%2F11n64pkvj9",
+    address: "Office 1-4, 1st Floor, Azam Towers, Arbab Road Stop, University Road, Peshawar, Pakistan",
+    lat: 34.0037803,
+    lng: 71.5039596,
+    mapUrl: "https://maps.app.goo.gl/A4WBVp99uJiR51JE6",
   },
   {
     name: "Abbottabad",
@@ -86,7 +86,7 @@ export function getBranchMapUrl(cityName) {
     return "https://www.google.com/maps/place/FES+Consultants+Attock/@33.810102,72.3615205,17z/data=!3m1!4b1!4m6!3m5!1s0x38df19b28dbf2813:0xb99cecbe0b8ad0df!8m2!3d33.810102!4d72.3615205!16s%2Fg%2F11nb79y6xt";
   }
   if (lower.includes("peshawar")) {
-    return "https://www.google.com/maps/place/FES+Consultants/@34.0076449,71.5240344,17z/data=!3m1!4b1!4m6!3m5!1s0x38d91724a9592b9b:0x6dfd49e80bb69821!8m2!3d34.0076449!4d71.5240344!16s%2Fg%2F11n64pkvj9";
+    return "https://maps.app.goo.gl/A4WBVp99uJiR51JE6";
   }
   if (lower.includes("abbottabad")) {
     return "https://www.google.com/maps/place/FES+Consultants+Abbottabad/@34.1750552,73.2269472,17z/data=!3m1!4b1!4m6!3m5!1s0x38de3107293362af:0xa1cff92db25a3518!8m2!3d34.1750552!4d73.2269472!16s%2Fg%2F11b6csp09k";
@@ -148,15 +148,15 @@ export const expoSchedule = [
   },
   {
     id: 5,
-    city: "Peshawar Dean's Trade Center",
-    location: "FES Office, LG 425-427, Dean's Trade Center, Peshawar Cantt",
+    city: "Peshawar",
+    location: "FES Office, Office 1-4, 1st Floor, Azam Towers, Arbab Road Stop, University Road, Peshawar",
     date: "21st & 28th Oct",
     datesList: ["Tuesday, 21st October", "Tuesday, 28th October"],
     day: "Tuesdays",
     time: "11:00 AM – 5:00 PM",
     badge: "2 Specific Dates",
     isMultiDay: true,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants/@34.0076449,71.5240344,17z/data=!3m1!4b1!4m6!3m5!1s0x38d91724a9592b9b:0x6dfd49e80bb69821!8m2!3d34.0076449!4d71.5240344!16s%2Fg%2F11n64pkvj9",
+    mapUrl: "https://maps.app.goo.gl/A4WBVp99uJiR51JE6",
   },
   {
     id: 6,
