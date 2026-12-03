@@ -2,6 +2,7 @@ import { Inter, Outfit, Caveat } from "next/font/google";
 import "./globals.css";
 import { OrganizationSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { expoEvent } from "@/data/expoData";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,13 +25,13 @@ const caveat = Caveat({
 export const metadata = {
   metadataBase: new URL("https://www.fesexpo.com"),
   title: {
-    default: "FES Study Abroad EXPO 2026 | We Engineer Your Future",
-    template: "%s | FES Study Abroad EXPO",
+    default: "FES In-House Expo 26 | 15–22 December 2026",
+    template: "%s | FES In-House Expo 26",
   },
-  description:
-    "Join Pakistan's premier FES Study Abroad Expo this October across Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., and Abbottabad. 11:00 AM – 5:00 PM. Free Entry, 100% off processing fee, and on-spot assessments from 250+ global universities.",
+  description: expoEvent.description,
   keywords: [
-    "FES Study Abroad EXPO",
+    "FES In-House Expo 26",
+    "FES Expo December 2026",
     "Study Abroad Expo Pakistan",
     "FES EXPO 2026",
     "Study abroad fest Lahore",
@@ -38,11 +39,8 @@ export const metadata = {
     "Study abroad expo Rawalpindi",
     "Study abroad expo Peshawar",
     "Study abroad expo Abbottabad",
-    "Study abroad expo Attock",
-    "Study abroad expo Mardan",
     "Study abroad expo Wah Cantt",
     "Study abroad expo Wah Cantonment",
-    "Study abroad expo Gujranwala",
     "education fair Pakistan 2026",
     "free study abroad counselling",
     "application fee waiver",
@@ -82,28 +80,19 @@ export const metadata = {
     apple: "/images/logo.png",
   },
   openGraph: {
-    title: "FES Study Abroad EXPO 2026 | We Engineer Your Future",
-    description:
-      "Pakistan's premier education expo across 8 cities: Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., and Abbottabad. Meet 250+ university delegates with 100% off processing fee.",
+    title: "FES In-House Expo 26 | 15–22 December 2026",
+    description: expoEvent.description,
     type: "website",
     locale: "en_PK",
     url: "https://www.fesexpo.com",
-    siteName: "FES Study Abroad EXPO 2026",
-    images: [
-      {
-        url: "/fes-study-abroad-expo.jpg",
-        width: 1080,
-        height: 1080,
-        alt: "FES Study Abroad Expo 2026 - We Engineer Your Future",
-      },
-    ],
+    siteName: expoEvent.name,
+    images: [{ ...expoEvent.image, type: "image/jpeg" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FES Study Abroad EXPO 2026 | We Engineer Your Future",
-    description:
-      "Join Pakistan's premier FES Study Abroad Expo this October across 8 cities. 100% Free Entry, 100% off processing fee & on-spot assessments.",
-    images: ["/fes-study-abroad-expo.jpg"],
+    title: "FES In-House Expo 26 | 15–22 December 2026",
+    description: expoEvent.description,
+    images: [{ url: expoEvent.image.url, alt: expoEvent.image.alt }],
     creator: "@fespakistan",
   },
   robots: {

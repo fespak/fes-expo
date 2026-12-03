@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Button from "./Button";
 import { FaPhoneAlt } from "react-icons/fa";
+import { expoEvent } from "@/data/expoData";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,7 +45,7 @@ export default function Header() {
                 />
               </div>
               <div className="hidden sm:block leading-tight border-l border-white/15 pl-3">
-                <p className="font-extrabold text-white text-sm tracking-wide uppercase">Study Abroad EXPO</p>
+                <p className="font-extrabold text-white text-sm tracking-wide uppercase">In-House Expo 26</p>
                 <p className="text-xs text-[#9be600] font-medium">We Engineer Your Future</p>
               </div>
             </a>
@@ -71,14 +72,14 @@ export default function Header() {
                 <FaPhoneAlt className="text-[#9be600] text-xs" />
                 <span>0341-8454888</span>
               </a>
-              <Button variant="primary" size="sm" href="/register/study-abroad-expo-october-2026">
+              <Button variant="primary" size="sm" href={expoEvent.registrationPath}>
                 Register Free
               </Button>
             </div>
 
             {/* Mobile Hamburger */}
             <div className="flex items-center gap-3 sm:hidden">
-              <Button variant="primary" size="sm" href="/register/study-abroad-expo-october-2026" className="text-xs py-1.5 px-3">
+              <Button variant="primary" size="sm" href={expoEvent.registrationPath} className="text-xs py-1.5 px-3">
                 Register
               </Button>
               <button
@@ -111,7 +112,7 @@ export default function Header() {
                   <a href="tel:03418454888" className="text-xs font-bold text-white flex items-center gap-1.5">
                     <FaPhoneAlt className="text-[#9be600]" /> 0341-8454888
                   </a>
-                  <Button variant="primary" size="sm" href="/register/study-abroad-expo-october-2026">
+                  <Button variant="primary" size="sm" href={expoEvent.registrationPath}>
                     Register Free
                   </Button>
                 </div>

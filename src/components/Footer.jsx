@@ -10,18 +10,18 @@ import {
   FaAward, 
   FaExternalLinkAlt 
 } from "react-icons/fa";
-import { branchCoordinates, studyDestinations } from "@/data/expoData";
+import { expoEvent, expoSchedule, branchCoordinates, studyDestinations } from "@/data/expoData";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
     { name: "Home", href: "#home" },
-    { name: "Schedule (8 Cities)", href: "#schedule" },
+    { name: `Schedule (${expoSchedule.length} Cities)`, href: "#schedule" },
     { name: "Why Attend", href: "#why-attend" },
     { name: "100% Fee Waiver", href: "#offers" },
     { name: "Preparation Tips", href: "#tips" },
-    { name: "Register Free", href: "/register/study-abroad-expo-october-2026" },
+    { name: "Register Free", href: expoEvent.registrationPath },
   ];
 
   return (
@@ -52,7 +52,7 @@ export default function Footer() {
             </p>
 
             <p className="text-white/70 text-sm leading-relaxed mb-6">
-              FES Study Abroad EXPO 2026 brings direct representation from over 250+ top global universities across Pakistan, offering 100% processing fee waivers, spot assessments, and visa guidance.
+              FES In-House Expo 26 brings direct representation from over 250+ top global universities across Pakistan, offering 100% processing fee waivers, spot assessments, and visa guidance.
             </p>
 
             {/* Social Links */}

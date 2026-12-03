@@ -1,6 +1,6 @@
 "use client";
 import ExpoCard from "./ExpoCard";
-import { expoSchedule, contactInfo, branchCoordinates } from "@/data/expoData";
+import { expoEvent, expoSchedule, contactInfo } from "@/data/expoData";
 import { FaPhoneAlt, FaMapMarkerAlt, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function ExpoSchedule() {
@@ -14,12 +14,12 @@ export default function ExpoSchedule() {
           </span>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight">
-            8 Cities. One Mission.
+            {expoSchedule.length} Cities. One Mission.
           </h2>
 
           <p className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            The FES Study Abroad Expo 2026 is touring across major education hubs in Pakistan. 
-            All sessions are held from <strong>11:00 AM – 5:00 PM</strong> with <strong>100% Free Entry</strong>.
+            Join FES In-House Expo 26 from {expoEvent.dateRange} at your city&apos;s FES office.
+            All sessions are held from <strong>{expoEvent.time}</strong> with <strong>100% Free Entry</strong>.
           </p>
         </div>
 
@@ -55,19 +55,19 @@ export default function ExpoSchedule() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {branchCoordinates.map((branch) => (
+            {expoSchedule.map((branch) => (
               <a
-                key={branch.name}
+                key={branch.city}
                 href={branch.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-[#9be600] text-white/90 hover:text-[#021a0e] border border-white/10 hover:border-[#9be600] transition-all group shadow-xs"
-                title={`View ${branch.name} location on Google Maps`}
+                title={`Find the FES ${branch.city} office on Google Maps`}
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <FaMapMarkerAlt className="text-[#9be600] group-hover:text-[#021a0e] text-sm shrink-0 transition-colors" />
                   <span className="text-xs font-bold truncate">
-                    {branch.name}
+                    {branch.city}
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9be600] group-hover:text-[#021a0e] shrink-0 ml-2">
@@ -94,7 +94,7 @@ export default function ExpoSchedule() {
               <span>{contactInfo.phone}</span>
             </a>
             <a
-              href="/register/study-abroad-expo-october-2026"
+              href={expoEvent.registrationPath}
               className="inline-flex items-center px-5 py-2.5 bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] rounded-xl font-bold text-sm transition-colors"
             >
               Pre-Register Free

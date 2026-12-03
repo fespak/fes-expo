@@ -1,5 +1,6 @@
 "use client";
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaArrowRight } from "react-icons/fa";
+import { expoEvent } from "@/data/expoData";
 
 export default function ExpoCard({ city, location, date, datesList, time, mapUrl }) {
   return (
@@ -73,7 +74,7 @@ export default function ExpoCard({ city, location, date, datesList, time, mapUrl
           </a>
         )}
         <a
-          href="/register/study-abroad-expo-october-2026"
+          href={expoEvent.registrationPath}
           className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] font-bold text-xs uppercase tracking-wider transition-colors shadow-sm text-center"
         >
           <span>Register Now</span>

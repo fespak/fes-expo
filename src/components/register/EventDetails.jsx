@@ -1,9 +1,11 @@
 'use client';
 
 import { FiCalendar, FiMapPin } from 'react-icons/fi';
+import { expoEvent } from '@/data/expoData';
 
 export default function EventDetails({ event, formatDate }) {
-  const imageSrc = event?.coverImage || "/fes-study-abroad-expo.jpg";
+  const isCurrentExpo = event?.slug === expoEvent.slug;
+  const imageSrc = isCurrentExpo ? expoEvent.image.url : event?.coverImage || "/fes-study-abroad-expo.jpg";
 
   return (
     <div>
@@ -11,7 +13,7 @@ export default function EventDetails({ event, formatDate }) {
         <div className="event-image-container">
           <img
             src={imageSrc}
-            alt={event?.name || "Event Image"}
+            alt={isCurrentExpo ? expoEvent.image.alt : event?.name || "Event Image"}
             className="event-image"
           />
         </div>

@@ -1,4 +1,6 @@
-// Dynamic sitemap generation for FES Study Abroad Expo
+import { expoEvent } from "@/data/expoData";
+
+// Include registration routes backed by actual events, rather than city names.
 export default function sitemap() {
     const baseUrl = "https://www.fesexpo.com";
 
@@ -11,7 +13,7 @@ export default function sitemap() {
             priority: 1,
         },
         {
-            url: `${baseUrl}/register/study-abroad-expo`,
+            url: `${baseUrl}${expoEvent.registrationPath}`,
             lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.95,
@@ -24,23 +26,5 @@ export default function sitemap() {
         },
     ];
 
-    // City-specific registration pages (8 cities)
-    const cities = [
-        "lahore",
-        "islamabad",
-        "rawalpindi",
-        "peshawar",
-        "attock",
-        "mardan",
-        "wah-cantt",
-        "abbottabad",
-    ];
-    const cityPages = cities.map((city) => ({
-        url: `${baseUrl}/register/${city}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 0.8,
-    }));
-
-    return [...staticPages, ...cityPages];
+    return staticPages;
 }

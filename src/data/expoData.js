@@ -1,6 +1,26 @@
-// FES Study Abroad EXPO 2026 - Centralized Data
+// Shared details for the current expo, its registration page, and social previews.
+export const expoEvent = {
+  name: "FES In-House Expo 26",
+  slug: "fes-in-house-expo-26",
+  registrationPath: "/register/fes-in-house-expo-26",
+  dateRange: "15th – 22nd December 2026",
+  time: "11:00 AM – 5:00 PM",
+  description: "Join FES In-House Expo 26 from 15–22 December 2026 at FES offices in Lahore, Islamabad, Rawalpindi, Wah Cantt, Abbottabad and Peshawar. Free entry, expert study abroad counselling and scholarship guidance.",
+  image: {
+    url: "/images/fes-in-house-expo-26-december-2026.jpg",
+    width: 1254,
+    height: 1254,
+    alt: "FES In-House Expo 26 schedule: Lahore 15 Dec, Islamabad 17 Dec, Rawalpindi 18 Dec, Wah Cantt 19 Dec, Abbottabad 21 Dec and Peshawar 22 Dec 2026. Location: FES Office.",
+  },
+};
 
 export const branchCoordinates = [
+  {
+    name: "Islamabad",
+    title: "FES Consultants Islamabad",
+    address: "FES Office, Islamabad",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=FES+Consultants+Islamabad",
+  },
   {
     name: "Lahore",
     title: "FES Consultants Lahore",
@@ -73,7 +93,10 @@ export function getBranchMapUrl(cityName) {
   if (lower.includes("lahore")) {
     return "https://www.google.com/maps/place/FES+Consultants+Lahore/@31.5292971,74.3787239,17z/data=!3m1!4b1!4m6!3m5!1s0x3919050b86e39fff:0x7f76ba601286b706!8m2!3d31.5292971!4d74.3787239!16s%2Fg%2F11bxfydcq1";
   }
-  if (lower.includes("rawalpindi") || lower.includes("islamabad")) {
+  if (lower.includes("islamabad")) {
+    return "https://www.google.com/maps/search/?api=1&query=FES+Consultants+Islamabad";
+  }
+  if (lower.includes("rawalpindi")) {
     return "https://maps.app.goo.gl/YQKTnbdx2RjUh73X8";
   }
   if (lower.includes("gujranwala")) {
@@ -102,116 +125,68 @@ export const expoSchedule = [
     id: 1,
     city: "Lahore",
     location: "FES Office, Mall of Lahore, Cantt",
-    date: "19th & 26th Oct",
-    datesList: ["Sunday, 19th October", "Sunday, 26th October"],
-    day: "Sundays",
-    time: "11:00 AM – 5:00 PM",
-    badge: "2 Specific Dates",
-    isMultiDay: true,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants+Lahore/@31.5292971,74.3787239,17z/data=!3m1!4b1!4m6!3m5!1s0x3919050b86e39fff:0x7f76ba601286b706!8m2!3d31.5292971!4d74.3787239!16s%2Fg%2F11bxfydcq1",
+    isoDate: "2026-12-15",
+    date: "15th December 2026",
+    datesList: ["Tuesday, 15th December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Lahore"),
   },
   {
     id: 2,
     city: "Islamabad",
-    location: "FES Office, Kohistan Tower, Saddar (Serving Islamabad & Rawalpindi)",
-    date: "20th & 27th Oct",
-    datesList: ["Monday, 20th October", "Monday, 27th October"],
-    day: "Mondays",
-    time: "11:00 AM – 5:00 PM",
-    badge: "2 Specific Dates",
-    isMultiDay: true,
-    mapUrl: "https://maps.app.goo.gl/YQKTnbdx2RjUh73X8",
+    location: "FES Office, Islamabad",
+    isoDate: "2026-12-17",
+    date: "17th December 2026",
+    datesList: ["Thursday, 17th December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Islamabad"),
   },
   {
     id: 3,
     city: "Rawalpindi",
     location: "FES Office, Kohistan Tower, Saddar, Rawalpindi",
-    date: "20th & 27th Oct",
-    datesList: ["Monday, 20th October", "Monday, 27th October"],
-    day: "Mondays",
-    time: "11:00 AM – 5:00 PM",
-    badge: "2 Specific Dates",
-    isMultiDay: true,
-    mapUrl: "https://maps.app.goo.gl/YQKTnbdx2RjUh73X8",
+    isoDate: "2026-12-18",
+    date: "18th December 2026",
+    datesList: ["Friday, 18th December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Rawalpindi"),
   },
   {
     id: 4,
-    city: "Gujranwala",
-    location: "FES Office, Mumtaz Market, Civil Lines, Gujranwala",
-    date: "19th – 29th Oct",
-    datesList: ["Expo Consultation Days"],
-    day: "Daily Sessions",
-    time: "11:00 AM – 5:00 PM",
-    badge: "Branch Session",
-    isMultiDay: true,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants+Gujranwala/@32.1808968,74.1845262,17z/data=!3m1!4b1!4m6!3m5!1s0x391927f152f6898f:0xa18d0afeaf459d38!8m2!3d32.1808968!4d74.1845262!16s%2Fg%2F11y4n233st",
+    city: "Wah Cantt",
+    location: "FES Office, Al Kareem Arcade, Main GT Road, Wah Cantt",
+    isoDate: "2026-12-19",
+    date: "19th December 2026",
+    datesList: ["Saturday, 19th December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Wah Cantt"),
   },
   {
     id: 5,
-    city: "Peshawar",
-    location: "FES Office, Office 1-4, 1st Floor, Azam Towers, Arbab Road Stop, University Road, Peshawar",
-    date: "21st & 28th Oct",
-    datesList: ["Tuesday, 21st October", "Tuesday, 28th October"],
-    day: "Tuesdays",
-    time: "11:00 AM – 5:00 PM",
-    badge: "2 Specific Dates",
-    isMultiDay: true,
-    mapUrl: "https://maps.app.goo.gl/A4WBVp99uJiR51JE6",
+    city: "Abbottabad",
+    location: "FES Office, Mehboob Tower, Mansehra Road, Supply, Abbottabad",
+    isoDate: "2026-12-21",
+    date: "21st December 2026",
+    datesList: ["Monday, 21st December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Abbottabad"),
   },
   {
     id: 6,
-    city: "Attock",
-    location: "FES Office, Z&K Business Centre, Kamra Road, Attock",
-    date: "22nd Oct",
-    datesList: ["Wednesday, 22nd October"],
-    day: "Wednesday",
-    time: "11:00 AM – 5:00 PM",
-    badge: "Single Day Session",
-    isMultiDay: false,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants+Attock/@33.810102,72.3615205,17z/data=!3m1!4b1!4m6!3m5!1s0x38df19b28dbf2813:0xb99cecbe0b8ad0df!8m2!3d33.810102!4d72.3615205!16s%2Fg%2F11nb79y6xt",
-  },
-  {
-    id: 7,
-    city: "Mardan",
-    location: "FES Office, Mardan City Center, Qazi Bashir Ahmad Rd, Mardan Cantt",
-    date: "23rd Oct",
-    datesList: ["Thursday, 23rd October"],
-    day: "Thursday",
-    time: "11:00 AM – 5:00 PM",
-    badge: "Single Day Session",
-    isMultiDay: false,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants+Mardan/@34.1973123,72.0366106,17z/data=!3m1!4b1!4m6!3m5!1s0x38decbfb74d6b6e1:0x171cb02a14cde54f!8m2!3d34.1973123!4d72.0366106!16s%2Fg%2F11qrkpn39d",
-  },
-  {
-    id: 8,
-    city: "Wah Cantonment",
-    location: "FES Office, Al Kareem Arcade, Main GT Road, Wah Cantt",
-    date: "24th Oct",
-    datesList: ["Friday, 24th October"],
-    day: "Friday",
-    time: "11:00 AM – 5:00 PM",
-    badge: "Single Day Session",
-    isMultiDay: false,
-    mapUrl: "https://www.google.com/maps/place/FES+WAH/@33.7701869,72.7218573,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfa76af80739f1:0x1ee016fa3ed2f0f8!8m2!3d33.7701869!4d72.7218573!16s%2Fg%2F11lz2mv70p",
-  },
-  {
-    id: 9,
-    city: "Abbottabad",
-    location: "FES Office, Mehboob Tower, Mansehra Road, Supply, Abbottabad",
-    date: "29th Oct",
-    datesList: ["Wednesday, 29th October"],
-    day: "Wednesday",
-    time: "11:00 AM – 5:00 PM",
-    badge: "Single Day Session",
-    isMultiDay: false,
-    mapUrl: "https://www.google.com/maps/place/FES+Consultants+Abbottabad/@34.1750552,73.2269472,17z/data=!3m1!4b1!4m6!3m5!1s0x38de3107293362af:0xa1cff92db25a3518!8m2!3d34.1750552!4d73.2269472!16s%2Fg%2F11b6csp09k",
+    city: "Peshawar",
+    location: "FES Office, Office 1-4, 1st Floor, Azam Towers, Arbab Road Stop, University Road, Peshawar",
+    isoDate: "2026-12-22",
+    date: "22nd December 2026",
+    datesList: ["Tuesday, 22nd December 2026"],
+    time: expoEvent.time,
+    mapUrl: getBranchMapUrl("Peshawar"),
   },
 ];
 
 export const expoStats = [
   { label: "Years of Excellence", value: "23+" },
   { label: "Partner Universities", value: "250+" },
-  { label: "Key Cities", value: "8" },
+  { label: "Key Cities", value: String(expoSchedule.length) },
   { label: "Processing Fee", value: "100% OFF" },
 ];
 
@@ -221,7 +196,7 @@ export const contactInfo = {
   phoneIntl: "+923418454888",
   website: "www.fespak.com",
   email: "info@fespak.com",
-  timings: "11:00 AM – 5:00 PM",
+  timings: expoEvent.time,
   entry: "FREE Entry",
   tagline: "We Engineer Your Future",
   experienceBadge: "23 Years of Excellence",
@@ -309,24 +284,24 @@ export const studyDestinations = [
 ];
 
 export const heroContent = {
-  cursive: "Study Abroad",
+  cursive: "FES In-House",
   titleMain: "EXPO",
   tagline: "We Engineer Your Future",
   experienceBadge: "23 Years of Excellence",
-  dateRangeText: "19th – 29th October • 8 Key Cities Across Pakistan",
-  description: "Join Pakistan's premier Study Abroad Expo presented by FES Higher Education Consultants. Meet official delegates from 250+ top global universities, get 100% off processing fee, and secure on-spot assessment.",
+  dateRangeText: `${expoEvent.dateRange} • ${expoSchedule.length} Cities Across Pakistan`,
+  description: expoEvent.description,
   timing: "11:00 AM – 5:00 PM | FREE Entry",
   cta: "Register for Free",
   ctaSecondary: "View Cities & Dates",
 };
 
 export const aboutContent = {
-  badge: "About FES Study Abroad Expo",
+  badge: "About FES In-House Expo 26",
   title: "Empowering Pakistani Students Towards Global Academic Excellence",
   tagline: "23 Years of Dedicated Guidance & Thousands of Successful Global Alumni",
   paragraphs: [
-    "FES Higher Education Consultants brings you the Study Abroad Expo — Pakistan's hallmark international education event uniting ambitious students with leading universities from around the globe.",
-    "Across 8 prominent cities (Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., and Abbottabad), our expert counselors and official university delegates will guide you through courses, admissions, scholarships, and visa processes with complete transparency.",
+    "FES Higher Education Consultants brings you FES In-House Expo 26 — Pakistan's hallmark international education event uniting ambitious students with leading universities from around the globe.",
+    "Across six cities (Lahore, Islamabad, Rawalpindi, Wah Cantt, Abbottabad and Peshawar) from 15th to 22nd December 2026, our expert counselors and official university delegates will guide you through courses, admissions, scholarships, and visa processes with complete transparency.",
     "Enjoy 100% waiver on application processing fees and personalized one-on-one evaluations to turn your dreams of studying in the UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, or Poland into reality.",
   ],
 };
@@ -335,7 +310,7 @@ export const closingContent = {
   badge: "Don't Miss Out",
   title: "Your Global Journey Starts Here",
   subtitle: "100% Free Entry • Free Expert Counselling • 100% Off Processing Fee",
-  description: "Mark your calendars and join us at your nearest FES office across Lahore, Rawalpindi, Gujranwala, Wah Cantonment, Attock, Peshawar, Abbottabad, or Mardan. Take the definitive step toward world-class higher education today!",
+  description: "Mark your calendars and join us at your nearest FES office across Lahore, Islamabad, Rawalpindi, Wah Cantt, Abbottabad or Peshawar from 15th to 22nd December 2026. Take the definitive step toward world-class higher education today!",
   phone: "0341-8454888",
   website: "www.fespak.com",
 };

@@ -1,5 +1,5 @@
 "use client";
-import { aboutContent, studyDestinations } from "@/data/expoData";
+import { aboutContent, expoSchedule, studyDestinations } from "@/data/expoData";
 import { FaGlobe, FaUniversity, FaGift } from "react-icons/fa";
 import Flag from "react-world-flags";
 
@@ -77,7 +77,7 @@ export default function About() {
 
               <div className="p-3.5 rounded-xl bg-[#021a0e] border border-[#9be600]/30 text-center">
                 <p className="text-xs text-white/70">Need scholarship assessment?</p>
-                <p className="text-xs sm:text-sm font-bold text-[#9be600]">One-on-one evaluations available in all 8 cities!</p>
+                <p className="text-xs sm:text-sm font-bold text-[#9be600]">One-on-one evaluations available in all {expoSchedule.length} cities!</p>
               </div>
             </div>
           </div>

@@ -1,8 +1,10 @@
 import RegisterPageClient from "./RegisterPageClient";
+import { expoEvent } from "@/data/expoData";
 
 // Generate static params for SSG
 export async function generateStaticParams() {
   return [
+    { slug: expoEvent.slug },
     { slug: "study-abroad-expo" },
     { slug: "study-work-around-the-globe" },
   ];
@@ -11,6 +13,39 @@ export async function generateStaticParams() {
 // Generate metadata for SEO
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+
+  if (slug === expoEvent.slug) {
+    const title = `Register for ${expoEvent.name} | December 2026`;
+    const url = `https://www.fesexpo.com${expoEvent.registrationPath}`;
+
+    return {
+      title: { absolute: title },
+      description: expoEvent.description,
+      keywords: [
+        expoEvent.name,
+        "FES In-House Expo registration",
+        "December 2026 study abroad expo",
+        "Lahore Islamabad Rawalpindi Wah Cantt Abbottabad Peshawar",
+        "free education fair registration",
+      ],
+      openGraph: {
+        title,
+        description: expoEvent.description,
+        type: "website",
+        locale: "en_PK",
+        siteName: expoEvent.name,
+        url,
+        images: [{ ...expoEvent.image, type: "image/jpeg" }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: expoEvent.description,
+        images: [{ url: expoEvent.image.url, alt: expoEvent.image.alt }],
+      },
+      alternates: { canonical: url },
+    };
+  }
   
   // Convert slug to readable title
   const rawTitle = slug

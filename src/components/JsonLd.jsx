@@ -1,11 +1,11 @@
-// JSON-LD Structured Data Component for FES Study Abroad EXPO 2026
+import { expoEvent, expoSchedule } from "@/data/expoData";
 
 export function OrganizationSchema() {
   const organizationData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "FES Higher Education Consultants",
-    alternateName: "FES Study Abroad Expo",
+    alternateName: expoEvent.name,
     url: "https://www.fesexpo.com",
     logo: "https://www.fesexpo.com/images/logo.png",
     description:
@@ -41,10 +41,11 @@ export function EventSchema({ events }) {
   const eventsData = (events || []).map((event) => ({
     "@context": "https://schema.org",
     "@type": "EducationEvent",
-    name: `FES Study Abroad EXPO 2026 - ${event.city}`,
-    description: `Attend the FES Study Abroad EXPO 2026 in ${event.city} on ${event.date}. Meet 250+ university delegates, get 100% off application processing fees, and on-spot profile assessment. 11:00 AM – 5:00 PM with Free Entry.`,
-    startDate: "2026-10-19T11:00:00+05:00",
-    endDate: "2026-10-29T17:00:00+05:00",
+    name: `${expoEvent.name} - ${event.city}`,
+    description: `Attend ${expoEvent.name} in ${event.city} on ${event.date} at the FES office. Expert study abroad counselling, scholarship guidance and free entry. ${expoEvent.time}.`,
+    startDate: `${event.isoDate}T11:00:00+05:00`,
+    endDate: `${event.isoDate}T17:00:00+05:00`,
+    url: `https://www.fesexpo.com${expoEvent.registrationPath}`,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -62,13 +63,13 @@ export function EventSchema({ events }) {
       name: "FES Higher Education Consultants",
       url: "https://www.fespak.com",
     },
-    image: "https://www.fesexpo.com/fes-study-abroad-expo.jpg",
+    image: `https://www.fesexpo.com${expoEvent.image.url}`,
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "PKR",
       availability: "https://schema.org/InStock",
-      url: "https://www.fesexpo.com/register/study-abroad-expo-october-2026",
+      url: `https://www.fesexpo.com${expoEvent.registrationPath}`,
     },
     isAccessibleForFree: true,
   }));
@@ -90,11 +91,10 @@ export function WebsiteSchema() {
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "FES Study Abroad EXPO 2026",
+    name: expoEvent.name,
     alternateName: "FES Expo",
     url: "https://www.fesexpo.com",
-    description:
-      "Official website for FES Study Abroad EXPO 2026. Free entry education fair in Lahore, Islamabad, Rawalpindi, Peshawar, Attock, Mardan, Wah Cantt., and Abbottabad.",
+    description: expoEvent.description,
     publisher: {
       "@type": "Organization",
       name: "FES Higher Education Consultants",
@@ -121,23 +121,23 @@ export function FAQSchema() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What is FES Study Abroad EXPO 2026?",
+        name: `What is ${expoEvent.name}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: "FES Study Abroad EXPO 2026 is Pakistan's premier higher education fair organized by FES Higher Education Consultants with 23 years of excellence. Students meet delegates from 250+ international universities from the UK, UAE, Canada, USA, Australia, Malaysia, France, Germany, Hungary, Ireland, Netherlands, Sweden, China, New Zealand, Türkiye, Vietnam, and Poland with 100% processing fee waiver.",
+          text: expoEvent.description,
         },
       },
       {
         "@type": "Question",
-        name: "Where and when is the FES Study Abroad Expo held?",
+        name: "Where and when is the FES In-House Expo held?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Expo takes place from 19th to 29th October across 8 cities: Lahore (19th & 26th Oct), Islamabad (20th & 27th Oct), Rawalpindi (20th & 27th Oct), Peshawar (21st & 28th Oct), Attock (22nd Oct), Mardan (23rd Oct), Wah Cantt. (24th Oct), and Abbottabad (29th Oct) from 11:00 AM to 5:00 PM.",
+          text: `The expo takes place from ${expoEvent.dateRange} across ${expoSchedule.length} cities: ${expoSchedule.map(event => `${event.city} (${event.date})`).join(", ")}. All sessions are at FES offices from ${expoEvent.time}.`,
         },
       },
       {
         "@type": "Question",
-        name: "Is entry to the FES Study Abroad Expo free?",
+        name: "Is entry to the FES In-House Expo free?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "Yes, entry to the Expo is 100% FREE for all students and parents. Pre-registering online provides fast-track access.",

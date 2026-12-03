@@ -1,6 +1,6 @@
 "use client";
 import Button from "./Button";
-import { studyDestinations, expoStats } from "@/data/expoData";
+import { expoEvent, expoSchedule, heroContent, studyDestinations, expoStats } from "@/data/expoData";
 import Flag from "react-world-flags";
 
 export default function Hero() {
@@ -15,16 +15,16 @@ export default function Hero() {
           <div className="lg:col-span-7 text-center lg:text-left">
             {/* Context Line */}
             <div className="mb-3 text-[#9be600] font-bold text-sm sm:text-base tracking-wider uppercase">
-              19th – 29th October 2026 • 8 Cities Across Pakistan
+              {heroContent.dateRangeText}
             </div>
 
             {/* Main Headline styled like the official poster */}
             <div className="mb-2">
               <span className="block font-cursive text-3xl sm:text-5xl lg:text-6xl text-white tracking-wide">
-                Study Abroad
+                FES In-House
               </span>
               <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-white tracking-tight leading-none">
-                EX<span className="text-[#9be600]">P</span>O
+                EXPO <span className="text-[#9be600]">26</span>
               </h1>
             </div>
 
@@ -42,7 +42,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-sm text-white/85 mb-8 font-medium">
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#9be600]" />
-                11:00 AM – 5:00 PM
+                {expoEvent.time}
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#9be600]" />
@@ -59,7 +59,7 @@ export default function Hero() {
               <Button 
                 variant="primary" 
                 size="lg" 
-                href="/register/study-abroad-expo-october-2026"
+                href={expoEvent.registrationPath}
                 className="text-base sm:text-lg px-8 py-3.5 shadow-xl shadow-[#9be600]/25"
               >
                 Register for Free Entry
@@ -70,7 +70,7 @@ export default function Hero() {
                 href="#schedule"
                 className="text-base sm:text-lg px-8 py-3.5"
               >
-                View 8 Cities Schedule
+                View {expoSchedule.length} Cities Schedule
               </Button>
             </div>
 
@@ -98,8 +98,10 @@ export default function Hero() {
             <div className="w-full max-w-md sm:max-w-lg lg:max-w-full">
               <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-[#032113]">
                 <img
-                  src="/fes-study-abroad-expo.jpg"
-                  alt="FES Study Abroad Expo 2026 - We Engineer Your Future"
+                  src={expoEvent.image.url}
+                  alt={expoEvent.image.alt}
+                  width={expoEvent.image.width}
+                  height={expoEvent.image.height}
                   className="w-full h-auto object-cover block"
                 />
               </div>

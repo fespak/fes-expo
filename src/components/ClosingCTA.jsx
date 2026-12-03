@@ -1,5 +1,5 @@
 "use client";
-import { closingContent, contactInfo } from "@/data/expoData";
+import { expoEvent, expoSchedule, closingContent } from "@/data/expoData";
 import Button from "./Button";
 import { FaPhoneAlt, FaGlobe } from "react-icons/fa";
 
@@ -31,7 +31,7 @@ export default function ClosingCTA() {
           <Button 
             variant="primary" 
             size="lg" 
-            href="/register/study-abroad-expo-october-2026"
+            href={expoEvent.registrationPath}
             className="w-full sm:w-auto px-8 py-3.5 shadow-xl shadow-[#9be600]/25 text-base sm:text-lg"
           >
             Register Now — It&apos;s Free!
@@ -42,7 +42,7 @@ export default function ClosingCTA() {
             href="#schedule"
             className="w-full sm:w-auto px-8 py-3.5 text-base sm:text-lg"
           >
-            View All 8 Cities Schedule
+            View All {expoSchedule.length} Cities Schedule
           </Button>
         </div>
 
