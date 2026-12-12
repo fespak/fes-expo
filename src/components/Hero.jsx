@@ -56,15 +56,16 @@ function NextStopTicket() {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden pt-28 sm:pt-36">
-      {/* Backdrop: poster blue with angled light panels */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-poster">
+    <section id="home" className="relative isolate overflow-hidden bg-ice pt-28 sm:pt-36 pb-14 sm:pb-16">
+      {/* Backdrop: poster blue with angled light panels. It stops short of the
+          section's bottom so the edge is plain ice and never leaves a seam. */}
+      <div aria-hidden className="absolute inset-x-0 top-0 bottom-10 -z-10 overflow-hidden bg-poster">
         <div className="absolute -left-24 top-0 h-[140%] w-64 -skew-x-[20deg] bg-gradient-to-b from-white/15 to-transparent" />
         <div className="absolute left-40 top-0 h-[140%] w-16 -skew-x-[20deg] bg-gradient-to-b from-aqua/20 to-transparent" />
         <div className="absolute -right-20 bottom-0 h-[120%] w-72 -skew-x-[20deg] bg-gradient-to-t from-aqua/25 to-transparent" />
       </div>
       {/* Slanted light edge, like the poster's split */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-36 sm:h-44 bg-ice [clip-path:polygon(0_100%,100%_25%,100%_100%)]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-36 sm:h-44 bg-ice [clip-path:polygon(0_calc(100%_-_4rem),100%_0,100%_100%,0_100%)]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
