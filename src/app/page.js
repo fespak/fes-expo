@@ -17,9 +17,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <About />
         <ExpoSchedule />
         <WhyAttend />
+        <About />
         <SpecialOffers />
         <BonusTips />
         <ClosingCTA />

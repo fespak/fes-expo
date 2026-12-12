@@ -7,10 +7,10 @@ export const expoEvent = {
   time: "11:00 AM – 5:00 PM",
   description: "Join FES In-House Expo 26 from 15–22 December 2026 at FES offices in Lahore, Islamabad, Rawalpindi, Wah Cantt, Abbottabad and Peshawar. Free entry, expert study abroad counselling and scholarship guidance.",
   image: {
-    url: "/images/fes-in-house-expo-26-december-2026.jpg",
-    width: 1254,
-    height: 1254,
-    alt: "FES In-House Expo 26 schedule: Lahore 15 Dec, Islamabad 17 Dec, Rawalpindi 18 Dec, Wah Cantt 19 Dec, Abbottabad 21 Dec and Peshawar 22 Dec 2026. Location: FES Office.",
+    url: "/images/in-house-expo-26.jpeg",
+    width: 1080,
+    height: 1350,
+    alt: "FES In-House Expo 2026 poster: Lahore 15 Dec, Islamabad 17 Dec, Rawalpindi 18 Dec, Wah Cantt 19 Dec, Abbottabad 21 Dec and Peshawar 22 Dec, 11:00 AM – 5:00 PM at FES branches. Free entry for students and parents.",
   },
 };
 
@@ -182,6 +182,34 @@ export const expoSchedule = [
     mapUrl: getBranchMapUrl("Peshawar"),
   },
 ];
+
+// "Event Highlights" as printed on the expo poster
+export const eventHighlights = [
+  "Free entry for students & parents",
+  "Explore international study destinations",
+  "Discover university & scholarship opportunities",
+  "Personalised profile evaluation",
+  "Expert admission & study abroad guidance",
+];
+
+// Splits an ISO date ("2026-12-15") into display parts. Read in UTC so the
+// server and the browser always agree on the day.
+export function getDateParts(isoDate) {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  const day = date.getUTCDate();
+  const suffix =
+    day % 10 === 1 && day !== 11 ? "st" :
+    day % 10 === 2 && day !== 12 ? "nd" :
+    day % 10 === 3 && day !== 13 ? "rd" : "th";
+  const format = (options) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options }).format(date);
+  return {
+    day,
+    suffix,
+    month: format({ month: "short" }),
+    weekday: format({ weekday: "long" }),
+    weekdayShort: format({ weekday: "short" }),
+  };
+}
 
 export const expoStats = [
   { label: "Years of Excellence", value: "23+" },

@@ -1,104 +1,81 @@
 "use client";
 import ExpoCard from "./ExpoCard";
-import { expoEvent, expoSchedule, contactInfo } from "@/data/expoData";
-import { FaPhoneAlt, FaMapMarkerAlt, FaExternalLinkAlt } from "react-icons/fa";
+import SectionHeading from "./SectionHeading";
+import Button from "./Button";
+import { expoEvent, expoSchedule, contactInfo, eventHighlights } from "@/data/expoData";
+import { usePakistanToday, getStopStatus } from "@/lib/useExpoStatus";
+import { FaPhoneAlt, FaGlobe, FaCheck, FaClock } from "react-icons/fa";
 
 export default function ExpoSchedule() {
+  const today = usePakistanToday();
+
   return (
-    <section id="schedule" className="section-padding bg-[#021a0e] border-b border-white/5">
+    <section id="schedule" className="section-padding bg-ice">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="text-xs sm:text-sm font-bold tracking-wider text-[#9be600] uppercase block mb-3">
-            Schedule & Locations
-          </span>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight">
-            {expoSchedule.length} Cities. One Mission.
-          </h2>
-
-          <p className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Join FES In-House Expo 26 from {expoEvent.dateRange} at your city&apos;s FES office.
-            All sessions are held from <strong>{expoEvent.time}</strong> with <strong>100% Free Entry</strong>.
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <SectionHeading eyebrow="Expo schedule" title={<>{expoSchedule.length} cities. <span className="text-royal">One visit</span> away.</>} align="left">
+            FES In-House Expo 2026 runs {expoEvent.dateRange} at FES branches across Pakistan.
+            Walk in with your documents and walk out with a plan.
+          </SectionHeading>
+          <p className="inline-flex items-center gap-2.5 self-start lg:self-auto rounded-full bg-white px-5 py-2.5 ring-1 ring-mist text-sm font-bold text-ink shadow-sm shrink-0">
+            <FaClock className="text-royal" aria-hidden /> Every day: {expoEvent.time}
           </p>
         </div>
 
-        {/* Expo Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
           {expoSchedule.map((expo) => (
             <ExpoCard
               key={expo.id}
               city={expo.city}
               location={expo.location}
-              date={expo.date}
-              datesList={expo.datesList}
+              isoDate={expo.isoDate}
               time={expo.time}
               mapUrl={expo.mapUrl}
+              status={getStopStatus(expo, expoSchedule, today)}
             />
           ))}
         </div>
 
-        {/* All Branches Google Maps Quick Links */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#032113] border border-white/10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
-            <div>
-              <span className="text-xs font-bold text-[#9be600] uppercase tracking-wider block mb-1">
-                FES Branches Across Pakistan
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-white">
-                Find Your Branch on Google Maps
-              </h3>
-            </div>
-            <p className="text-white/60 text-xs sm:text-sm max-w-md">
-              Need directions? Tap any branch below to view its exact location in Google Maps.
+        {/* Event highlights (from the poster) + contact bar */}
+        <div className="mt-10 grid lg:grid-cols-5 gap-5 sm:gap-6">
+          <div className="lg:col-span-3 rounded-2xl bg-white p-6 sm:p-8 ring-1 ring-mist">
+            <h3 className="font-display italic font-black uppercase text-2xl text-ink tracking-tight">
+              Event <span className="text-royal">Highlights</span>
+            </h3>
+            <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3">
+              {eventHighlights.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-ink/80">
+                  <span className="mt-0.5 grid place-items-center size-5 shrink-0 rounded-md bg-royal text-white">
+                    <FaCheck className="text-[9px]" aria-hidden />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 pt-5 border-t border-mist text-sm font-semibold text-royal">
+              Your next international education opportunity could start with one visit!
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {expoSchedule.map((branch) => (
-              <a
-                key={branch.city}
-                href={branch.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-[#9be600] text-white/90 hover:text-[#021a0e] border border-white/10 hover:border-[#9be600] transition-all group shadow-xs"
-                title={`Find the FES ${branch.city} office on Google Maps`}
-              >
-                <div className="flex items-center gap-2.5 truncate">
-                  <FaMapMarkerAlt className="text-[#9be600] group-hover:text-[#021a0e] text-sm shrink-0 transition-colors" />
-                  <span className="text-xs font-bold truncate">
-                    {branch.city}
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9be600] group-hover:text-[#021a0e] shrink-0 ml-2">
-                  <span>Maps</span>
-                  <FaExternalLinkAlt className="text-[9px]" />
-                </span>
+          <div className="lg:col-span-2 relative overflow-hidden rounded-2xl bg-poster p-6 sm:p-8 text-white">
+            <div aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-aqua/30 blur-2xl" />
+            <h3 className="relative font-display italic font-black uppercase text-2xl tracking-tight leading-tight">
+              Mark your calendar
+            </h3>
+            <p className="relative mt-2 text-white/80 text-sm sm:text-base">
+              Join us at your nearest FES branch. Questions about venues or timing? Call or WhatsApp us.
+            </p>
+            <div className="relative mt-6 flex flex-col gap-2.5 text-sm font-bold">
+              <a href={`tel:${contactInfo.phoneIntl}`} className="inline-flex items-center gap-2.5 hover:text-aqua transition-colors">
+                <FaPhoneAlt className="text-aqua text-xs" aria-hidden /> {contactInfo.phoneDisplay}
               </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Support Strip */}
-        <div className="mt-8 p-6 rounded-2xl bg-[#032113] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-white font-bold text-base">Questions about venues or timing?</h4>
-            <p className="text-white/60 text-xs sm:text-sm">Reach out to our representative directly via call or WhatsApp.</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href={`tel:${contactInfo.phone}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white rounded-xl font-bold text-sm transition-colors border border-white/10"
-            >
-              <FaPhoneAlt className="text-[#9be600] text-xs" />
-              <span>{contactInfo.phone}</span>
-            </a>
-            <a
-              href={expoEvent.registrationPath}
-              className="inline-flex items-center px-5 py-2.5 bg-[#9be600] hover:bg-[#a8f000] text-[#021a0e] rounded-xl font-bold text-sm transition-colors"
-            >
+              <a href={`https://${contactInfo.website}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-aqua transition-colors">
+                <FaGlobe className="text-aqua text-xs" aria-hidden /> {contactInfo.website}
+              </a>
+            </div>
+            <Button variant="primary" size="md" href={expoEvent.registrationPath} className="relative mt-6 w-full sm:w-auto">
               Pre-Register Free
-            </a>
+            </Button>
           </div>
         </div>
       </div>

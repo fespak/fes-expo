@@ -1,83 +1,82 @@
 "use client";
+import SectionHeading from "./SectionHeading";
 import { aboutContent, expoSchedule, studyDestinations } from "@/data/expoData";
-import { FaGlobe, FaUniversity, FaGift } from "react-icons/fa";
+import { FaGlobeAmericas, FaUniversity, FaGift, FaAward } from "react-icons/fa";
 import Flag from "react-world-flags";
 
 export default function About() {
   return (
-    <section className="section-padding bg-[#021a0e] text-white border-b border-white/5">
+    <section className="section-padding bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Story */}
           <div className="lg:col-span-7">
-            <span className="text-xs sm:text-sm font-bold tracking-wider text-[#9be600] uppercase block mb-3">
-              About The Event
-            </span>
+            <SectionHeading
+              eyebrow="About the expo"
+              align="left"
+              title={<>Empowering students towards <span className="text-royal">global education</span></>}
+            />
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 leading-tight">
-              Empowering Students Towards <span className="text-[#9be600]">Global Education</span>
-            </h2>
-
-            <p className="text-[#facc15] font-bold text-lg mb-6">
-              {aboutContent.tagline}
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold/15 px-4 py-1.5 text-sm font-bold text-[#8a5a00]">
+              <FaAward className="text-gold" aria-hidden /> {aboutContent.tagline}
             </p>
 
-            <div className="space-y-4 mb-8 text-white/85 text-base sm:text-lg leading-relaxed">
+            <div className="mt-6 space-y-4 text-ink/75 text-base sm:text-lg leading-relaxed">
               {aboutContent.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
             {/* Key Value Cards */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-[#032113] border border-white/10 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#9be600]/15 flex items-center justify-center text-[#9be600] text-xl shrink-0">
-                  <FaUniversity />
+            <div className="mt-8 grid sm:grid-cols-2 gap-4">
+              <div className="flex items-center gap-4 rounded-2xl bg-ice p-5 ring-1 ring-mist">
+                <div className="grid place-items-center size-12 shrink-0 rounded-xl bg-royal text-white text-xl">
+                  <FaUniversity aria-hidden />
                 </div>
                 <div>
-                  <p className="font-extrabold text-white text-lg">250+ Universities</p>
-                  <p className="text-xs text-white/60">Global Academic Partners</p>
+                  <p className="font-display italic font-black text-xl text-ink">250+ Universities</p>
+                  <p className="text-sm text-ink/60">Global academic partners</p>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#032113] border border-white/10 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#facc15]/15 flex items-center justify-center text-[#facc15] text-xl shrink-0">
-                  <FaGift />
+              <div className="flex items-center gap-4 rounded-2xl bg-ice p-5 ring-1 ring-mist">
+                <div className="grid place-items-center size-12 shrink-0 rounded-xl bg-aqua text-ink text-xl">
+                  <FaGift aria-hidden />
                 </div>
                 <div>
-                  <p className="font-extrabold text-white text-lg">100% Fee Waiver</p>
-                  <p className="text-xs text-white/60">Application Processing</p>
+                  <p className="font-display italic font-black text-xl text-ink">100% Fee Waiver</p>
+                  <p className="text-sm text-ink/60">Application processing</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Country Grid */}
+          {/* Right Column: Destinations */}
           <div className="lg:col-span-5">
-            <div className="bg-[#032113] border border-white/10 rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
+            <div className="rounded-3xl bg-ice p-6 sm:p-8 ring-1 ring-mist">
+              <div className="flex items-start justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-white">Study Destinations</h3>
-                  <p className="text-xs text-white/60">Meet representatives from 17 top countries:</p>
+                  <h3 className="font-display italic font-black uppercase text-xl text-ink tracking-tight">Study destinations</h3>
+                  <p className="mt-1 text-sm text-ink/60">Meet representatives from {studyDestinations.length} top countries</p>
                 </div>
-                <FaGlobe className="text-[#9be600] text-2xl" />
+                <FaGlobeAmericas className="text-royal text-3xl shrink-0" aria-hidden />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 mb-6 max-h-[380px] overflow-y-auto pr-1">
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
                 {studyDestinations.map((dest) => (
-                  <div
+                  <li
                     key={dest.name}
-                    className="flex items-center gap-2 p-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/5 transition-colors"
+                    className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 ring-1 ring-mist"
                   >
-                    <Flag code={dest.code} className="w-5 h-3.5 rounded-xs object-cover shrink-0" />
-                    <span className="text-xs font-semibold text-white/90 truncate">{dest.name}</span>
-                  </div>
+                    <Flag code={dest.code} className="w-6 h-4 rounded-[3px] object-cover shrink-0 shadow-sm" aria-hidden />
+                    <span className="text-sm font-semibold text-ink/85 truncate">{dest.name}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              <div className="p-3.5 rounded-xl bg-[#021a0e] border border-[#9be600]/30 text-center">
-                <p className="text-xs text-white/70">Need scholarship assessment?</p>
-                <p className="text-xs sm:text-sm font-bold text-[#9be600]">One-on-one evaluations available in all {expoSchedule.length} cities!</p>
+              <div className="mt-6 rounded-2xl bg-royal p-4 text-center text-white">
+                <p className="text-sm text-white/75">Need a scholarship assessment?</p>
+                <p className="text-sm sm:text-base font-bold">One-on-one evaluations in all {expoSchedule.length} cities</p>
               </div>
             </div>
           </div>

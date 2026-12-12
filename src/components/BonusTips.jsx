@@ -1,4 +1,5 @@
 "use client";
+import SectionHeading from "./SectionHeading";
 import { bonusTips } from "@/data/expoData";
 import { FaClipboardList, FaFolderOpen, FaAward, FaCheck } from "react-icons/fa";
 
@@ -10,53 +11,38 @@ const iconMap = {
 
 export default function BonusTips() {
   return (
-    <section id="tips" className="section-padding bg-[#021a0e] text-white border-b border-white/5">
+    <section id="tips" className="section-padding bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="text-xs sm:text-sm font-bold tracking-wider text-[#9be600] uppercase block mb-3">
-            Preparation Guide
-          </span>
+        <SectionHeading
+          eyebrow="Preparation guide"
+          title={<>Get ready in <span className="text-royal">3 steps</span></>}
+          className="mb-12 sm:mb-16"
+        >
+          Follow these steps to get an immediate evaluation and be considered for scholarships on the day.
+        </SectionHeading>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight">
-            How to Prepare for the Expo
-          </h2>
+        <ol className="relative grid md:grid-cols-3 gap-6 sm:gap-8">
+          {/* Connector line between steps */}
+          <span aria-hidden className="hidden md:block absolute left-[16%] right-[16%] top-8 border-t-2 border-dashed border-mist" />
 
-          <p className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Follow these essential preparation guidelines to secure immediate evaluation and scholarship consideration.
-          </p>
-        </div>
-
-        {/* Tips Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           {bonusTips.map((tip, index) => {
             const IconComponent = iconMap[tip.iconName] || FaCheck;
             return (
-              <div
-                key={tip.id}
-                className="bg-[#032113] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover-lift"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#9be600]/15 flex items-center justify-center text-[#9be600] text-xl mb-5">
-                    <IconComponent />
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white mb-3">
-                    {tip.title}
-                  </h3>
-
-                  <p className="text-white/70 text-sm leading-relaxed mb-6">
-                    {tip.description}
-                  </p>
+              <li key={tip.id} className="relative flex flex-col items-center text-center">
+                <div className="relative grid place-items-center size-16 rounded-2xl bg-royal text-white text-2xl shadow-xl shadow-royal/25">
+                  <IconComponent aria-hidden />
+                  <span className="absolute -right-2.5 -top-2.5 grid place-items-center size-7 rounded-full bg-aqua text-ink text-xs font-black ring-4 ring-white">
+                    {index + 1}
+                  </span>
                 </div>
-
-                <div className="text-xs text-[#9be600] font-semibold flex items-center gap-1.5 pt-4 border-t border-white/10">
-                  <FaCheck className="text-xs" /> Step {index + 1}
+                <div className="mt-6 flex-1 rounded-2xl bg-ice p-6 sm:p-7 ring-1 ring-mist w-full">
+                  <h3 className="text-lg font-bold text-ink mb-2">{tip.title}</h3>
+                  <p className="text-ink/70 text-sm leading-relaxed">{tip.description}</p>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -10,3 +10,4 @@ export { default as SpecialOffers } from "./IeltsMasterclass";
 export { default as BonusTips } from "./BonusTips";
 export { default as ClosingCTA } from "./ClosingCTA";
 export { default as Footer } from "./Footer";
+export { default as SectionHeading } from "./SectionHeading";

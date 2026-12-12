@@ -1,25 +1,25 @@
 "use client";
 import { sendGAEvent } from '@next/third-parties/google';
 
-export default function Button({ 
-  children, 
-  variant = "primary", 
+export default function Button({
+  children,
+  variant = "primary",
   size = "md",
   className = "",
   onClick,
   href,
-  ...props 
+  ...props
 }) {
-  const baseStyles = "inline-flex items-center justify-center font-bold rounded-full transition-all duration-300 cursor-pointer text-center select-none active:scale-[0.98]";
-  
+  const baseStyles = "inline-flex items-center justify-center gap-2 font-bold rounded-full transition-all duration-300 cursor-pointer text-center select-none active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+
   const variants = {
-    primary: "bg-[#9be600] text-[#032b17] hover:bg-[#a8f000] hover:shadow-xl hover:shadow-[#9be600]/30 hover:-translate-y-0.5",
-    emerald: "bg-[#064e2b] text-white hover:bg-[#095f36] border border-[#9be600]/30 hover:shadow-xl hover:shadow-[#064e2b]/40 hover:-translate-y-0.5",
-    secondary: "bg-white text-[#032b17] hover:bg-[#f4fbf0] hover:shadow-lg hover:-translate-y-0.5",
-    outline: "border-2 border-white/80 text-white hover:bg-white hover:text-[#032b17] backdrop-blur-sm hover:-translate-y-0.5",
-    outlineLime: "border-2 border-[#9be600] text-[#9be600] hover:bg-[#9be600] hover:text-[#032b17] hover:-translate-y-0.5",
-    outlineGreen: "border-2 border-[#9be600] text-[#9be600] hover:bg-[#9be600] hover:text-[#032b17]",
-    outlineBlue: "border-2 border-white/80 text-white hover:bg-white hover:text-[#032b17]",
+    // Bright cyan, for blue backgrounds
+    primary: "bg-aqua text-ink hover:bg-white hover:shadow-xl hover:shadow-aqua/30 hover:-translate-y-0.5 focus-visible:outline-aqua",
+    // Royal blue, for light backgrounds
+    royal: "bg-royal text-white hover:bg-electric hover:shadow-xl hover:shadow-royal/30 hover:-translate-y-0.5 focus-visible:outline-royal",
+    secondary: "bg-white text-ink hover:bg-ice hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-white",
+    outline: "border-2 border-white/70 text-white hover:bg-white hover:text-ink hover:-translate-y-0.5 focus-visible:outline-white",
+    outlineRoyal: "border-2 border-royal/25 text-royal hover:border-royal hover:bg-royal hover:text-white hover:-translate-y-0.5 focus-visible:outline-royal",
   };
 
   const sizes = {
@@ -36,7 +36,7 @@ export default function Button({
     if (href?.includes('/register') || children?.toString().toLowerCase().includes('register')) {
       sendGAEvent('event', 'register_button_click', { button_location: href || 'unknown' });
     }
-    
+
     if (onClick) {
       onClick(e);
     }

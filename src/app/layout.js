@@ -1,4 +1,4 @@
-import { Inter, Outfit, Caveat } from "next/font/google";
+import { Inter, Outfit, Montserrat } from "next/font/google";
 import "./globals.css";
 import { OrganizationSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -16,11 +16,16 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
+
+export const viewport = {
+  themeColor: "#1238d8",
+};
 
 export const metadata = {
   metadataBase: new URL("https://www.fesexpo.com"),
@@ -120,7 +125,7 @@ export default function RootLayout({ children }) {
         <WebsiteSchema />
         <FAQSchema />
       </head>
-      <body className={`${inter.variable} ${outfit.variable} ${caveat.variable} antialiased bg-[#021a0e] text-white`}>
+      <body className={`${inter.variable} ${outfit.variable} ${montserrat.variable} antialiased bg-ice text-ink`}>
         {children}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
